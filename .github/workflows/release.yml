@@ -1,6 +1,7 @@
 name: Publicar versión
 
-# Dos formas de publicar una versión nueva:
+# Cada cambio que llega a main publica solo la versión siguiente (2.7.0 → 2.7.1).
+# También se puede publicar a mano:
 #  1. Actions → «Publicar versión» → Run workflow → escribe la versión (por ejemplo 2.6.0).
 #  2. Crear y subir una etiqueta:  git tag v2.6.0  y  git push origin v2.6.0
 # En ambos casos se compila ArgentFast.exe en Windows y se crea la Release con el .exe adjunto.
@@ -20,7 +21,13 @@ on:
         type: boolean
         default: false
   push:
+    branches: [main]
     tags: ["v*"]
+    paths-ignore: ["**.md", "docs/**"]
+
+# Una publicación cada vez, para que dos no calculen el mismo número.
+concurrency:
+  group: release
 
 permissions:
   contents: write
@@ -40,8 +47,16 @@ jobs:
         shell: pwsh
         env:
           INPUT_VERSION: ${{ github.event.inputs.version }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           $v = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { $env:INPUT_VERSION }
+          if (-not $v) {
+            $tags = gh api "repos/$env:GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name'
+            if ($LASTEXITCODE -ne 0) { throw "No se pudieron leer las versiones publicadas" }
+            $last = $tags | Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } |
+              ForEach-Object { [version]$_.Substring(1) } | Sort-Object | Select-Object -Last 1
+            $v = if ($last) { "$($last.Major).$($last.Minor).$($last.Build + 1)" } else { "2.7.0" }
+          }
           $v = $v.Trim().TrimStart('v','V')
           if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Versión no válida: '$v'. Usa el formato 2.6.0" }
           "version=$v" >> $env:GITHUB_OUTPUT
