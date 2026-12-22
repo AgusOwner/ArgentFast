@@ -10,15 +10,15 @@
     <Window.Resources>
         <LinearGradientBrush x:Key="SkelBrush" StartPoint="0,0" EndPoint="1,0">
             <LinearGradientBrush.RelativeTransform><TranslateTransform X="-1"/></LinearGradientBrush.RelativeTransform>
-            <GradientStop Color="#171C27" Offset="0"/>
-            <GradientStop Color="#171C27" Offset="0.3"/>
-            <GradientStop Color="#252D3D" Offset="0.5"/>
-            <GradientStop Color="#171C27" Offset="0.7"/>
-            <GradientStop Color="#171C27" Offset="1"/>
+            <GradientStop Color="#1E1B1B" Offset="0"/>
+            <GradientStop Color="#1E1B1B" Offset="0.3"/>
+            <GradientStop Color="#2F2B2B" Offset="0.5"/>
+            <GradientStop Color="#1E1B1B" Offset="0.7"/>
+            <GradientStop Color="#1E1B1B" Offset="1"/>
         </LinearGradientBrush>
         <!-- Fila de un evento de vídeo (historial y vigilancia en vivo) -->
         <DataTemplate x:Key="VideoEventRow">
-            <Border Background="#12161F" BorderBrush="#1C2230" BorderThickness="1" CornerRadius="10" Padding="14,9" Margin="0,0,0,6">
+            <Border Background="#171616" BorderBrush="#242222" BorderThickness="1" CornerRadius="10" Padding="14,9" Margin="0,0,0,6">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Left" Text="{Binding When}" Foreground="{StaticResource Muted}" Width="104" FontSize="12" VerticalAlignment="Top" Margin="0,2,0,0"/>
                     <Border DockPanel.Dock="Left" Background="{Binding Bg}" CornerRadius="6" Padding="8,2" Margin="0,0,12,0" VerticalAlignment="Top">
@@ -42,16 +42,16 @@
         <Ellipse Width="700" Height="500" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-260,-200,0" IsHitTestVisible="False" Opacity="0.22">
             <Ellipse.Fill>
                 <RadialGradientBrush>
-                    <GradientStop Color="#7C3AED" Offset="0"/>
-                    <GradientStop Color="#007C3AED" Offset="1"/>
+                    <GradientStop Color="#DE141E" Offset="0"/>
+                    <GradientStop Color="#00DE141E" Offset="1"/>
                 </RadialGradientBrush>
             </Ellipse.Fill>
         </Ellipse>
         <Ellipse Width="620" Height="460" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="120,0,0,-300" IsHitTestVisible="False" Opacity="0.12">
             <Ellipse.Fill>
                 <RadialGradientBrush>
-                    <GradientStop Color="#06B6D4" Offset="0"/>
-                    <GradientStop Color="#0006B6D4" Offset="1"/>
+                    <GradientStop Color="#A50D15" Offset="0"/>
+                    <GradientStop Color="#00A50D15" Offset="1"/>
                 </RadialGradientBrush>
             </Ellipse.Fill>
         </Ellipse>
@@ -66,8 +66,8 @@
             <Border x:Name="SideBar" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
                 <Border.Background>
                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                        <GradientStop Color="#11141C" Offset="0"/>
-                        <GradientStop Color="#0C0F15" Offset="1"/>
+                        <GradientStop Color="#161414" Offset="0"/>
+                        <GradientStop Color="#100F0F" Offset="1"/>
                     </LinearGradientBrush>
                 </Border.Background>
                 <DockPanel Margin="14,14,14,14">
@@ -82,11 +82,11 @@
 
                     <!-- Usuario -->
                     <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
-                        <Border x:Name="UserCard" CornerRadius="14" Padding="12,11" BorderThickness="1" BorderBrush="#2B2850">
+                        <Border x:Name="UserCard" CornerRadius="14" Padding="12,11" BorderThickness="1" BorderBrush="#572121">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                    <GradientStop Color="#1D1838" Offset="0"/>
-                                    <GradientStop Color="#121722" Offset="1"/>
+                                    <GradientStop Color="#3A1616" Offset="0"/>
+                                    <GradientStop Color="#191717" Offset="1"/>
                                 </LinearGradientBrush>
                             </Border.Background>
                             <DockPanel>
@@ -94,8 +94,8 @@
                                     <Ellipse Margin="-5" IsHitTestVisible="False">
                                         <Ellipse.Fill>
                                             <RadialGradientBrush>
-                                                <GradientStop Color="#558B5CF6" Offset="0.6"/>
-                                                <GradientStop Color="#008B5CF6" Offset="1"/>
+                                                <GradientStop Color="#55EE2832" Offset="0.6"/>
+                                                <GradientStop Color="#00EE2832" Offset="1"/>
                                             </RadialGradientBrush>
                                         </Ellipse.Fill>
                                     </Ellipse>
@@ -103,20 +103,20 @@
                                     <Ellipse x:Name="AvatarCircle" Margin="3.5" Fill="{StaticResource AccentGrad}"/>
                                     <TextBlock x:Name="AvatarInitials" FontFamily="{StaticResource Display}" FontWeight="Bold" FontSize="15" Foreground="White"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    <Ellipse Width="12" Height="12" Fill="#34D399" Stroke="#161A2A" StrokeThickness="2.5"
+                                    <Ellipse Width="12" Height="12" Fill="#34D399" Stroke="#1F1C1C" StrokeThickness="2.5"
                                              HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,-1,-1" ToolTip="Sesión iniciada"/>
                                 </Grid>
                                 <StackPanel Margin="11,0,0,0" VerticalAlignment="Center">
                                     <TextBlock x:Name="UserNameText" FontWeight="SemiBold" FontSize="13.5" TextTrimming="CharacterEllipsis"/>
                                     <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
-                                        <Border Background="#2A2350" CornerRadius="5" Padding="6,1" VerticalAlignment="Center">
-                                            <TextBlock Text="ADMIN" FontSize="9" FontWeight="Bold" Foreground="#C4B5FD"/>
+                                        <Border Background="#532020" CornerRadius="5" Padding="6,1" VerticalAlignment="Center">
+                                            <TextBlock Text="ADMIN" FontSize="9" FontWeight="Bold" Foreground="#F9B9BC"/>
                                         </Border>
-                                        <Border x:Name="ProfileChip" CornerRadius="5" Padding="6,1" Margin="6,0,0,0" VerticalAlignment="Center" Background="#1A1F2A" Cursor="Hand"
+                                        <Border x:Name="ProfileChip" CornerRadius="5" Padding="6,1" Margin="6,0,0,0" VerticalAlignment="Center" Background="#211E1E" Cursor="Hand"
                                                 MouseLeftButtonUp="ProfileChip_Click">
                                             <StackPanel Orientation="Horizontal">
-                                                <Ellipse x:Name="ProfileDot" Width="6" Height="6" Fill="#64748B" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="ProfileText" Text="…" FontSize="9.5" FontWeight="Bold" Foreground="#94A3B8" Margin="5,0,0,0"
+                                                <Ellipse x:Name="ProfileDot" Width="6" Height="6" Fill="#7B7474" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="ProfileText" Text="…" FontSize="9.5" FontWeight="Bold" Foreground="#A9A3A3" Margin="5,0,0,0"
                                                            TextTrimming="CharacterEllipsis" MaxWidth="96"/>
                                             </StackPanel>
                                         </Border>
@@ -126,13 +126,13 @@
                         </Border>
                         <Button Style="{StaticResource Link}" Content="Discord" HorizontalAlignment="Center" Margin="0,8,0,0"
                                 ToolTip="Únete a nuestro Discord" Click="Discord_Click"/>
-                        <TextBlock x:Name="VersionText" Foreground="#4B5568" FontSize="10.5" HorizontalAlignment="Center" Margin="0,8,0,0"
+                        <TextBlock x:Name="VersionText" Foreground="#5C5757" FontSize="10.5" HorizontalAlignment="Center" Margin="0,8,0,0"
                                    Cursor="Hand" ToolTip="Pulsa para buscar actualizaciones" MouseLeftButtonUp="VersionText_Click"/>
-                        <Border x:Name="UpdateChip" Visibility="Collapsed" Background="#2A2350" CornerRadius="7" Padding="10,5" Margin="0,8,0,0"
+                        <Border x:Name="UpdateChip" Visibility="Collapsed" Background="#532020" CornerRadius="7" Padding="10,5" Margin="0,8,0,0"
                                 HorizontalAlignment="Center" Cursor="Hand" MouseLeftButtonUp="UpdateChip_Click" ToolTip="Instalar la nueva versión sin perder tus ajustes">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" FontSize="11" Foreground="#C4B5FD" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="UpdateChipText" FontSize="10.5" FontWeight="Bold" Foreground="#C4B5FD" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="&#xE896;" FontFamily="{StaticResource Icons}" FontSize="11" Foreground="#F9B9BC" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="UpdateChipText" FontSize="10.5" FontWeight="Bold" Foreground="#F9B9BC" Margin="6,0,0,0" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Border>
                     </StackPanel>
@@ -152,7 +152,7 @@
                             <GroupStyle>
                                 <GroupStyle.HeaderTemplate>
                                     <DataTemplate>
-                                        <TextBlock x:Name="H" Text="{Binding Name}" Foreground="#4B5568" FontSize="10" FontWeight="Bold" Margin="12,12,0,5"/>
+                                        <TextBlock x:Name="H" Text="{Binding Name}" Foreground="#5C5757" FontSize="10" FontWeight="Bold" Margin="12,12,0,5"/>
                                         <DataTemplate.Triggers>
                                             <DataTrigger Binding="{Binding Name}" Value="">
                                                 <Setter TargetName="H" Property="Visibility" Value="Collapsed"/>
@@ -175,15 +175,15 @@
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Border>
                                     <TextBlock Grid.Column="1" Text="{Binding Name}" VerticalAlignment="Center" Margin="11,0,0,0" TextTrimming="CharacterEllipsis"/>
-                                    <Border x:Name="CountBox" Grid.Column="2" Visibility="{Binding CountVisibility}" Background="#171C27" CornerRadius="7" Padding="7,1" VerticalAlignment="Center">
+                                    <Border x:Name="CountBox" Grid.Column="2" Visibility="{Binding CountVisibility}" Background="#1E1B1B" CornerRadius="7" Padding="7,1" VerticalAlignment="Center">
                                         <TextBlock x:Name="CountText" Text="{Binding Count}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource Muted}"/>
                                     </Border>
                                 </Grid>
                                 <DataTemplate.Triggers>
                                     <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
-                                        <Setter TargetName="IconBox" Property="Background" Value="#241F3D"/>
-                                        <Setter TargetName="Glyph" Property="Foreground" Value="#C4B5FD"/>
-                                        <Setter TargetName="CountText" Property="Foreground" Value="#94A3B8"/>
+                                        <Setter TargetName="IconBox" Property="Background" Value="#2C2929"/>
+                                        <Setter TargetName="Glyph" Property="Foreground" Value="#F9B9BC"/>
+                                        <Setter TargetName="CountText" Property="Foreground" Value="#A9A3A3"/>
                                     </DataTrigger>
                                 </DataTemplate.Triggers>
                             </DataTemplate>
@@ -248,12 +248,12 @@
                 <ScrollViewer x:Name="HomePanel" Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="32,0,26,20">
                     <StackPanel x:Name="HomeStack">
                         <!-- Hero -->
-                        <Border CornerRadius="18" Padding="30,26" Margin="0,0,0,16" BorderThickness="1" BorderBrush="#352F66" ClipToBounds="True">
+                        <Border CornerRadius="18" Padding="30,26" Margin="0,0,0,16" BorderThickness="1" BorderBrush="#6C2929" ClipToBounds="True">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                    <GradientStop Color="#251B4D" Offset="0"/>
-                                    <GradientStop Color="#141A2E" Offset="0.55"/>
-                                    <GradientStop Color="#0A2E3A" Offset="1"/>
+                                    <GradientStop Color="#4B1D1D" Offset="0"/>
+                                    <GradientStop Color="#201D1D" Offset="0.55"/>
+                                    <GradientStop Color="#211E1E" Offset="1"/>
                                 </LinearGradientBrush>
                             </Border.Background>
                             <Grid>
@@ -267,34 +267,34 @@
                                     <Ellipse Margin="-10" IsHitTestVisible="False">
                                         <Ellipse.Fill>
                                             <RadialGradientBrush>
-                                                <GradientStop Color="#338B5CF6" Offset="0.55"/>
-                                                <GradientStop Color="#008B5CF6" Offset="1"/>
+                                                <GradientStop Color="#33EE2832" Offset="0.55"/>
+                                                <GradientStop Color="#00EE2832" Offset="1"/>
                                             </RadialGradientBrush>
                                         </Ellipse.Fill>
                                     </Ellipse>
-                                    <Ellipse Stroke="#262B45" StrokeThickness="10"/>
-                                    <Ellipse Margin="13" Stroke="#1F2440" StrokeThickness="1" StrokeDashArray="1 5"/>
+                                    <Ellipse Stroke="#332F2F" StrokeThickness="10"/>
+                                    <Ellipse Margin="13" Stroke="#451A1A" StrokeThickness="1" StrokeDashArray="1 5"/>
                                     <Path x:Name="ScoreArc" Stroke="{StaticResource AccentGrad}" StrokeThickness="10" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
-                                        <Path.Effect><DropShadowEffect Color="#8B5CF6" BlurRadius="16" ShadowDepth="0" Opacity="0.7"/></Path.Effect>
+                                        <Path.Effect><DropShadowEffect Color="#EE2832" BlurRadius="16" ShadowDepth="0" Opacity="0.7"/></Path.Effect>
                                     </Path>
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock x:Name="HeroScore" Text="0%" FontFamily="{StaticResource Display}" FontSize="30" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                        <TextBlock Text="optimizado" Foreground="#A5B4FC" FontSize="11" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="optimizado" Foreground="#F8A9AD" FontSize="11" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Grid>
                                 <StackPanel Grid.Column="1" Margin="28,0,20,0" VerticalAlignment="Center">
-                                    <TextBlock Text="ESTADO DEL EQUIPO" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
+                                    <TextBlock Text="ESTADO DEL EQUIPO" FontSize="11" FontWeight="Bold" Foreground="#F8A9AD"/>
                                     <TextBlock x:Name="HeroTitle" FontFamily="{StaticResource Display}" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                    <TextBlock x:Name="AppliedSummary" Foreground="#CBD5E1" Margin="0,6,0,0" TextWrapping="Wrap"/>
-                                    <TextBlock Foreground="#8892B0" Margin="0,4,0,0" FontSize="12" TextWrapping="Wrap"
+                                    <TextBlock x:Name="AppliedSummary" Foreground="#D7D5D5" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock Foreground="#9F9999" Margin="0,4,0,0" FontSize="12" TextWrapping="Wrap"
                                                Text="Cada cambio guarda el valor original: todo se puede deshacer."/>
                                     <Border x:Name="HeroProfile" HorizontalAlignment="Left" CornerRadius="9" Padding="10,5" Margin="0,12,0,0" BorderThickness="1" Cursor="Hand"
                                             MouseLeftButtonUp="ProfileChip_Click" ToolTip="Perfil que ArgentFast detecta según los ajustes que tienes activos">
                                         <StackPanel Orientation="Horizontal">
                                             <Ellipse x:Name="HeroProfileDot" Width="8" Height="8" VerticalAlignment="Center"/>
-                                            <TextBlock Text="PERFIL ACTIVO" FontSize="10" FontWeight="Bold" Foreground="#A5B4FC" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="PERFIL ACTIVO" FontSize="10" FontWeight="Bold" Foreground="#F8A9AD" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                             <TextBlock x:Name="HeroProfileName" FontSize="13" FontWeight="Bold" Margin="8,0,0,0" VerticalAlignment="Center"/>
-                                            <TextBlock x:Name="HeroProfileCov" FontSize="11.5" Foreground="#94A3B8" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="HeroProfileCov" FontSize="11.5" Foreground="#A9A3A3" Margin="8,0,0,0" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Border>
                                 </StackPanel>
@@ -327,7 +327,7 @@
                             <Border Style="{StaticResource CardBorder}" Margin="0,0,10,0">
                                 <StackPanel>
                                     <DockPanel>
-                                        <Border Style="{StaticResource IconBox}" DockPanel.Dock="Left" Background="#0C2733"><TextBlock Text="&#xE950;" Style="{StaticResource Icon}" Foreground="#67E8F9"/></Border>
+                                        <Border Style="{StaticResource IconBox}" DockPanel.Dock="Left" Background="#1E1C1C"><TextBlock Text="&#xE950;" Style="{StaticResource Icon}" Foreground="#EE323C"/></Border>
                                         <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                                             <TextBlock Text="PROCESADOR" Style="{StaticResource Label}"/>
                                             <TextBlock x:Name="CpuText" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
@@ -406,7 +406,7 @@
                                         </StackPanel>
                                     </DockPanel>
                                     <local:LineChart x:Name="RamLive" Height="84" Margin="0,14,0,0" Compact="True" FixedMax="100" Capacity="60" Unit="%"
-                                                     ColorA="#10B981" ColorB="#22D3EE"/>
+                                                     ColorA="#10B981" ColorB="#CE111A"/>
                                 </StackPanel>
                             </Border>
                         </UniformGrid>
@@ -496,7 +496,7 @@
                     <StackPanel x:Name="AnalysisStrip" DockPanel.Dock="Top" Margin="0,0,6,16" Visibility="Collapsed">
                         <DockPanel Margin="2,0,0,10">
                             <TextBlock x:Name="AnalysisStripHint" DockPanel.Dock="Right" Foreground="{StaticResource Muted}" FontSize="11.5" VerticalAlignment="Center"/>
-                            <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icons}" Foreground="#A78BFA" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <TextBlock Text="&#xE9D9;" FontFamily="{StaticResource Icons}" Foreground="#F68F94" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
                             <TextBlock Text="ANÁLISIS DE ESTA SECCIÓN" Style="{StaticResource Label}" VerticalAlignment="Center"/>
                         </DockPanel>
                         <UniformGrid x:Name="AnalysisStripButtons" Rows="1"/>
@@ -517,8 +517,8 @@
                                             <Style TargetType="Border" BasedOn="{StaticResource CardBorder}">
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                                        <Setter Property="BorderBrush" Value="#6D4FE0"/>
-                                                        <Setter Property="Background" Value="#17152A"/>
+                                                        <Setter Property="BorderBrush" Value="#D3252E"/>
+                                                        <Setter Property="Background" Value="#1E1C1C"/>
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -534,7 +534,7 @@
                                                     <Border Background="{Binding RiskBg}" CornerRadius="7" Padding="8,2" VerticalAlignment="Center" Margin="0,0,8,0">
                                                         <TextBlock Text="{Binding RiskText}" Foreground="{Binding RiskFg}" FontSize="11" FontWeight="SemiBold"/>
                                                     </Border>
-                                                    <Border Background="#1A1F2A" CornerRadius="7" Padding="8,2" VerticalAlignment="Center" Visibility="{Binding RestartVisibility}">
+                                                    <Border Background="#211E1E" CornerRadius="7" Padding="8,2" VerticalAlignment="Center" Visibility="{Binding RestartVisibility}">
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBlock Text="&#xE72C;" FontFamily="{StaticResource Icons}" Foreground="{StaticResource Sub}" FontSize="10" VerticalAlignment="Center"/>
                                                             <TextBlock Text="{Binding RestartText}" Foreground="{StaticResource Sub}" FontSize="11" Margin="5,0,0,0"/>
@@ -599,12 +599,12 @@
                             <DockPanel>
                                 <CheckBox x:Name="AppsDeprovision" DockPanel.Dock="Right" Style="{StaticResource Toggle}" IsChecked="True" VerticalAlignment="Center" Margin="16,0,0,0"
                                           ToolTip="También las quita de la imagen de Windows, para que no vuelvan con las grandes actualizaciones ni en usuarios nuevos">
-                                    <TextBlock Text="Que no vuelvan a instalarse" Foreground="#CBD5E1" FontSize="12"/>
+                                    <TextBlock Text="Que no vuelvan a instalarse" Foreground="#D7D5D5" FontSize="12"/>
                                 </CheckBox>
                                 <TextBlock DockPanel.Dock="Left" Text="&#xEA18;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#34D399" VerticalAlignment="Center"/>
                                 <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
                                     <TextBlock Text="Lo necesario está protegido" FontWeight="SemiBold" Foreground="#A7F3D0"/>
-                                    <TextBlock Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
+                                    <TextBlock Foreground="#A9A3A3" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
                                                Text="La Microsoft Store, winget, Seguridad de Windows, Fotos, Calculadora, Bloc de notas, Recortes, Paint, Edge, los códecs y los componentes del sistema no se pueden quitar desde aquí. Solo aparecen apps de una lista revisada y todas se reinstalan desde la Store."/>
                                 </StackPanel>
                             </DockPanel>
@@ -626,7 +626,7 @@
                                     <StackPanel Margin="0,4,0,4">
                                         <DockPanel Margin="2,8,10,10">
                                             <TextBlock DockPanel.Dock="Right" Text="{Binding CountText}" Foreground="{StaticResource Muted}" FontSize="11" VerticalAlignment="Center"/>
-                                            <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource Icons}" Foreground="#A78BFA" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource Icons}" Foreground="#F68F94" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                             <TextBlock Text="{Binding Name}" FontFamily="{StaticResource Display}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
                                         </DockPanel>
                                         <ItemsControl ItemsSource="{Binding Items}">
@@ -640,8 +640,8 @@
                                                             <Style TargetType="Border" BasedOn="{StaticResource CardBorder}">
                                                                 <Style.Triggers>
                                                                     <DataTrigger Binding="{Binding IsSelected}" Value="True">
-                                                                        <Setter Property="BorderBrush" Value="#6D4FE0"/>
-                                                                        <Setter Property="Background" Value="#17152A"/>
+                                                                        <Setter Property="BorderBrush" Value="#D3252E"/>
+                                                                        <Setter Property="Background" Value="#1E1C1C"/>
                                                                     </DataTrigger>
                                                                 </Style.Triggers>
                                                             </Style>
@@ -659,7 +659,7 @@
                                                                     </Border>
                                                                 </WrapPanel>
                                                                 <TextBlock Text="{Binding Desc}" Foreground="{StaticResource Sub}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"/>
-                                                                <TextBlock Text="{Binding Package}" Foreground="#4B5568" FontSize="10.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
+                                                                <TextBlock Text="{Binding Package}" Foreground="#5C5757" FontSize="10.5" Margin="0,4,0,0" TextTrimming="CharacterEllipsis"/>
                                                             </StackPanel>
                                                         </DockPanel>
                                                     </Border>
@@ -687,7 +687,7 @@
                                                 </Button>
                                                 <TextBlock Text="&#xE74D;" DockPanel.Dock="Left" FontFamily="{StaticResource Icons}" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
                                                 <TextBlock VerticalAlignment="Center" Margin="12,0,0,0">
-                                                    <Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="   quitada el " Foreground="#64748B"/><Run Text="{Binding When, Mode=OneWay}" Foreground="#64748B"/>
+                                                    <Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold"/><Run Text="   quitada el " Foreground="#7B7474"/><Run Text="{Binding When, Mode=OneWay}" Foreground="#7B7474"/>
                                                 </TextBlock>
                                             </DockPanel>
                                         </Border>
@@ -734,7 +734,7 @@
                     <UniformGrid DockPanel.Dock="Top" Columns="5" Margin="0,0,6,14" x:Name="AnalysisTabs">
                         <Button Tag="ping" Click="AnalysisTab_Click" Margin="0,0,10,0" Padding="16,14" HorizontalContentAlignment="Left">
                             <StackPanel>
-                                <TextBlock Text="&#xE701;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#67E8F9"/>
+                                <TextBlock Text="&#xE701;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#EE323C"/>
                                 <TextBlock Text="Latencia de red" FontSize="14" Margin="0,10,0,0"/>
                                 <TextBlock Text="Ping, jitter, pérdida y bufferbloat" FontSize="11" FontWeight="Normal" Foreground="{StaticResource Sub}" TextWrapping="Wrap"/>
                             </StackPanel>
@@ -762,7 +762,7 @@
                         </Button>
                         <Button Tag="display" Click="AnalysisTab_Click" Padding="16,14" HorizontalContentAlignment="Left">
                             <StackPanel>
-                                <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#A78BFA"/>
+                                <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource Icons}" FontSize="20" Foreground="#F68F94"/>
                                 <TextBlock Text="Pantalla y gráficos" FontSize="14" Margin="0,10,0,0"/>
                                 <TextBlock Text="Hz, resolución, monitores y GPU" FontSize="11" FontWeight="Normal" Foreground="{StaticResource Sub}" TextWrapping="Wrap"/>
                             </StackPanel>
@@ -789,7 +789,7 @@
                                         </Button>
                                         <StackPanel Margin="16,0,16,0" VerticalAlignment="Center">
                                             <TextBlock x:Name="VerdictTitle" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="Bold"/>
-                                            <TextBlock x:Name="VerdictText" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                            <TextBlock x:Name="VerdictText" Foreground="#D7D5D5" TextWrapping="Wrap" Margin="0,4,0,0"/>
                                         </StackPanel>
                                     </DockPanel>
                                 </Border>
@@ -893,8 +893,8 @@
                                                                 <Border Visibility="{Binding BestVisibility}" Background="#0F2E24" CornerRadius="6" Padding="7,1" Margin="10,0,0,0">
                                                                     <TextBlock Text="Más rápido" Foreground="#34D399" FontSize="11" FontWeight="SemiBold"/>
                                                                 </Border>
-                                                                <Border Visibility="{Binding CurrentVisibility}" Background="#0C2733" CornerRadius="6" Padding="7,1" Margin="8,0,0,0">
-                                                                    <TextBlock Text="En uso" Foreground="#67E8F9" FontSize="11" FontWeight="SemiBold"/>
+                                                                <Border Visibility="{Binding CurrentVisibility}" Background="#1E1C1C" CornerRadius="6" Padding="7,1" Margin="8,0,0,0">
+                                                                    <TextBlock Text="En uso" Foreground="#EE323C" FontSize="11" FontWeight="SemiBold"/>
                                                                 </Border>
                                                             </StackPanel>
                                                             <TextBlock Foreground="{StaticResource Muted}" FontSize="11" Margin="0,3,0,0">
@@ -905,7 +905,7 @@
                                                                     <ColumnDefinition Width="{Binding BarStar}"/>
                                                                     <ColumnDefinition Width="{Binding RestStar}"/>
                                                                 </Grid.ColumnDefinitions>
-                                                                <Border Grid.ColumnSpan="2" CornerRadius="3" Background="#1C2230"/>
+                                                                <Border Grid.ColumnSpan="2" CornerRadius="3" Background="#242222"/>
                                                                 <Border CornerRadius="3" Background="{Binding BarBrush}" RenderTransformOrigin="0,0.5">
                                                                     <Border.RenderTransform><ScaleTransform ScaleX="0"/></Border.RenderTransform>
                                                                     <Border.Triggers>
@@ -941,7 +941,7 @@
                                                     <StackPanel Margin="14,0,0,0">
                                                         <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14"/>
                                                         <TextBlock Text="{Binding Detail}" Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,3,0,0"/>
-                                                        <TextBlock Text="{Binding Advice}" Visibility="{Binding AdviceVisibility}" Foreground="#C4B5FD" TextWrapping="Wrap" Margin="0,6,0,0" FontSize="12"/>
+                                                        <TextBlock Text="{Binding Advice}" Visibility="{Binding AdviceVisibility}" Foreground="#F9B9BC" TextWrapping="Wrap" Margin="0,6,0,0" FontSize="12"/>
                                                     </StackPanel>
                                                 </DockPanel>
                                             </Border>
@@ -959,22 +959,22 @@
                         <!-- Destacado: el último juego + estado del modo juego -->
                         <Grid x:Name="FeatHero" Height="300" Margin="0,0,10,0">
                             <Grid.Clip><RectangleGeometry x:Name="FeatClip" RadiusX="20" RadiusY="20" Rect="0,0,2000,300"/></Grid.Clip>
-                            <Border x:Name="FeatBg" Background="#141A2E"/>
+                            <Border x:Name="FeatBg" Background="#201D1D"/>
                             <Border>
                                 <Border.Background>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                        <GradientStop Color="#F20B0D12" Offset="0"/>
-                                        <GradientStop Color="#B30B0D12" Offset="0.45"/>
-                                        <GradientStop Color="#330B0D12" Offset="0.75"/>
-                                        <GradientStop Color="#990B0D12" Offset="1"/>
+                                        <GradientStop Color="#F20E0D0D" Offset="0"/>
+                                        <GradientStop Color="#B30E0D0D" Offset="0.45"/>
+                                        <GradientStop Color="#330E0D0D" Offset="0.75"/>
+                                        <GradientStop Color="#990E0D0D" Offset="1"/>
                                     </LinearGradientBrush>
                                 </Border.Background>
                             </Border>
                             <Border>
                                 <Border.Background>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                        <GradientStop Color="#000B0D12" Offset="0.5"/>
-                                        <GradientStop Color="#D90B0D12" Offset="1"/>
+                                        <GradientStop Color="#000E0D0D" Offset="0.5"/>
+                                        <GradientStop Color="#D90E0D0D" Offset="1"/>
                                     </LinearGradientBrush>
                                 </Border.Background>
                             </Border>
@@ -987,7 +987,7 @@
                                 </Grid.ColumnDefinitions>
                                 <!-- Juego destacado -->
                                 <StackPanel x:Name="FeatInfo" VerticalAlignment="Bottom" Margin="0,0,24,0">
-                                    <TextBlock x:Name="FeatLabel" Text="SEGUIR JUGANDO" FontSize="11" FontWeight="Bold" Foreground="#C4B5FD"/>
+                                    <TextBlock x:Name="FeatLabel" Text="SEGUIR JUGANDO" FontSize="11" FontWeight="Bold" Foreground="#F9B9BC"/>
                                     <Image x:Name="FeatLogo" MaxHeight="110" MaxWidth="380" HorizontalAlignment="Left" Margin="0,10,0,0" Stretch="Uniform"
                                            RenderOptions.BitmapScalingMode="HighQuality">
                                         <Image.Effect><DropShadowEffect Color="Black" BlurRadius="18" ShadowDepth="0" Opacity="0.7"/></Image.Effect>
@@ -995,7 +995,7 @@
                                     <TextBlock x:Name="FeatTitle" FontFamily="{StaticResource Display}" FontSize="34" FontWeight="Bold" Margin="0,6,0,0" TextWrapping="Wrap" MaxWidth="560" HorizontalAlignment="Left">
                                         <TextBlock.Effect><DropShadowEffect Color="Black" BlurRadius="14" ShadowDepth="0" Opacity="0.8"/></TextBlock.Effect>
                                     </TextBlock>
-                                    <TextBlock x:Name="FeatMeta" Foreground="#CBD5E1" Margin="0,8,0,0"/>
+                                    <TextBlock x:Name="FeatMeta" Foreground="#D7D5D5" Margin="0,8,0,0"/>
                                     <StackPanel Orientation="Horizontal" Margin="0,16,0,0">
                                         <Button x:Name="FeatPlay" Style="{StaticResource Primary}" Click="FeatPlay_Click" Padding="26,12" FontSize="15">
                                             <StackPanel Orientation="Horizontal">
@@ -1012,7 +1012,7 @@
 
                                 <!-- Estado del modo juego -->
                                 <Border x:Name="GameHero" Grid.Column="1" CornerRadius="16" Padding="20,18" BorderThickness="1" BorderBrush="#33FFFFFF"
-                                        Background="#B30E1220" VerticalAlignment="Center">
+                                        Background="#B3161414" VerticalAlignment="Center">
                                     <StackPanel>
                                         <StackPanel Orientation="Horizontal">
                                             <Border Width="34" Height="34" CornerRadius="10" Background="{StaticResource AccentGrad}">
@@ -1021,12 +1021,12 @@
                                             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                                                 <StackPanel Orientation="Horizontal">
                                                     <Ellipse x:Name="GameDot" Width="7" Height="7" Fill="#34D399" VerticalAlignment="Center" Margin="0,0,6,0" Visibility="Collapsed"/>
-                                                    <TextBlock x:Name="GameState" Text="MODO JUEGO" FontSize="10.5" FontWeight="Bold" Foreground="#A5B4FC"/>
+                                                    <TextBlock x:Name="GameState" Text="MODO JUEGO" FontSize="10.5" FontWeight="Bold" Foreground="#F8A9AD"/>
                                                 </StackPanel>
                                                 <TextBlock x:Name="GameTitle" Text="Listo para activar" FontWeight="Bold" FontSize="15" Margin="0,1,0,0"/>
                                             </StackPanel>
                                         </StackPanel>
-                                        <TextBlock x:Name="GameSub" Foreground="#CBD5E1" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap" LineHeight="17"/>
+                                        <TextBlock x:Name="GameSub" Foreground="#D7D5D5" FontSize="12" Margin="0,10,0,0" TextWrapping="Wrap" LineHeight="17"/>
                                         <WrapPanel x:Name="GameStats" Margin="0,10,0,0" Visibility="Collapsed">
                                             <Border Background="#1A34D399" CornerRadius="6" Padding="7,2" Margin="0,0,6,6"><TextBlock x:Name="GameStatApps" Foreground="#34D399" FontSize="11" FontWeight="SemiBold"/></Border>
                                             <Border Background="#1A34D399" CornerRadius="6" Padding="7,2" Margin="0,0,6,6"><TextBlock x:Name="GameStatSvc" Foreground="#34D399" FontSize="11" FontWeight="SemiBold"/></Border>
@@ -1047,7 +1047,7 @@
                                         </Button>
                                         <CheckBox x:Name="GameAutoMode" Style="{StaticResource Toggle}" IsChecked="True" Margin="0,12,0,0"
                                                   ToolTip="Al pulsar «Jugar», primero activa el modo juego y después abre el juego">
-                                            <TextBlock Text="Activarlo solo al pulsar «Jugar»" Foreground="#CBD5E1" FontSize="12"/>
+                                            <TextBlock Text="Activarlo solo al pulsar «Jugar»" Foreground="#D7D5D5" FontSize="12"/>
                                         </CheckBox>
                                     </StackPanel>
                                 </Border>
@@ -1091,7 +1091,7 @@
                                                 <Image Source="{Binding IconImage}" Visibility="{Binding BlurVisibility}" Stretch="UniformToFill" Opacity="0.55" Margin="-30">
                                                     <Image.Effect><BlurEffect Radius="34"/></Image.Effect>
                                                 </Image>
-                                                <Border Visibility="{Binding BlurVisibility}" Background="#550B0D12"/>
+                                                <Border Visibility="{Binding BlurVisibility}" Background="#550E0D0D"/>
                                                 <Border Width="84" Height="84" CornerRadius="18" Visibility="{Binding BlurVisibility}" ClipToBounds="True">
                                                     <Border.Effect><DropShadowEffect Color="Black" BlurRadius="20" ShadowDepth="4" Opacity="0.5"/></Border.Effect>
                                                     <Image Source="{Binding IconImage}" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -1106,11 +1106,11 @@
                                                     <Border.Background>
                                                         <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                                             <GradientStop Color="#00000000" Offset="0.35"/>
-                                                            <GradientStop Color="#E6070910" Offset="1"/>
+                                                            <GradientStop Color="#E60B0A0A" Offset="1"/>
                                                         </LinearGradientBrush>
                                                     </Border.Background>
                                                     <Border VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,16" CornerRadius="18" Padding="18,8" Background="{StaticResource AccentGrad}">
-                                                        <Border.Effect><DropShadowEffect Color="#8B5CF6" BlurRadius="16" ShadowDepth="0" Opacity="0.7"/></Border.Effect>
+                                                        <Border.Effect><DropShadowEffect Color="#EE2832" BlurRadius="16" ShadowDepth="0" Opacity="0.7"/></Border.Effect>
                                                         <StackPanel Orientation="Horizontal">
                                                             <TextBlock Text="&#xE768;" FontFamily="{StaticResource Icons}" Foreground="White" VerticalAlignment="Center"/>
                                                             <TextBlock Text="Jugar" Foreground="White" FontWeight="SemiBold" Margin="7,0,0,0"/>
@@ -1128,7 +1128,7 @@
                                     <DataTemplate.Triggers>
                                         <Trigger SourceName="Card" Property="IsMouseOver" Value="True">
                                             <Setter TargetName="Play" Property="Opacity" Value="1"/>
-                                            <Setter TargetName="Ring" Property="BorderBrush" Value="#A78BFA"/>
+                                            <Setter TargetName="Ring" Property="BorderBrush" Value="#F68F94"/>
                                         </Trigger>
                                     </DataTemplate.Triggers>
                                 </DataTemplate>
@@ -1248,7 +1248,7 @@
                             <Border CornerRadius="14" Padding="16,12" Margin="0,0,10,10" Background="#0E2620" BorderBrush="#1F5C45" BorderThickness="1">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xEA18;" FontFamily="{StaticResource Icons}" FontSize="18" Foreground="#34D399" VerticalAlignment="Center"/>
-                                    <TextBlock Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="14,0,0,0" MaxWidth="880" VerticalAlignment="Center"
+                                    <TextBlock Foreground="#A9A3A3" FontSize="12" TextWrapping="Wrap" Margin="14,0,0,0" MaxWidth="880" VerticalAlignment="Center"
                                                Text="Nunca se cierran tus juegos, Steam, Epic, Battle.net, Riot, Roblox, EA, Ubisoft, Xbox, Discord ni los programas de tus drivers. Al terminar, servicios, plan de energía y notificaciones vuelven exactamente a como estaban, aunque ArgentFast se cierre a mitad de la partida."/>
                                 </StackPanel>
                             </Border>
@@ -1260,12 +1260,12 @@
                 <ScrollViewer x:Name="TipsPanel" Grid.Row="2" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="32,0,26,14">
                     <StackPanel x:Name="TipsStack">
                         <!-- Salud del equipo -->
-                        <Border CornerRadius="18" Padding="28,22" Margin="0,0,10,14" BorderThickness="1" BorderBrush="#352F66">
+                        <Border CornerRadius="18" Padding="28,22" Margin="0,0,10,14" BorderThickness="1" BorderBrush="#6C2929">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                    <GradientStop Color="#251B4D" Offset="0"/>
-                                    <GradientStop Color="#141A2E" Offset="0.55"/>
-                                    <GradientStop Color="#0A2E3A" Offset="1"/>
+                                    <GradientStop Color="#4B1D1D" Offset="0"/>
+                                    <GradientStop Color="#201D1D" Offset="0.55"/>
+                                    <GradientStop Color="#211E1E" Offset="1"/>
                                 </LinearGradientBrush>
                             </Border.Background>
                             <Grid>
@@ -1275,19 +1275,19 @@
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
                                 <Grid Width="120" Height="120">
-                                    <Ellipse Stroke="#262B45" StrokeThickness="10"/>
+                                    <Ellipse Stroke="#332F2F" StrokeThickness="10"/>
                                     <Path x:Name="TipsArc" StrokeThickness="10" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stroke="#34D399">
                                         <Path.Effect><DropShadowEffect x:Name="TipsArcGlow" Color="#34D399" BlurRadius="16" ShadowDepth="0" Opacity="0.6"/></Path.Effect>
                                     </Path>
                                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                                         <TextBlock x:Name="TipsScore" Text="—" FontFamily="{StaticResource Display}" FontSize="32" FontWeight="Bold" HorizontalAlignment="Center"/>
-                                        <TextBlock Text="salud" Foreground="#A5B4FC" FontSize="11" HorizontalAlignment="Center"/>
+                                        <TextBlock Text="salud" Foreground="#F8A9AD" FontSize="11" HorizontalAlignment="Center"/>
                                     </StackPanel>
                                 </Grid>
                                 <StackPanel Grid.Column="1" Margin="28,0,20,0" VerticalAlignment="Center">
-                                    <TextBlock Text="ASESOR ARGENTFAST" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
+                                    <TextBlock Text="ASESOR ARGENTFAST" FontSize="11" FontWeight="Bold" Foreground="#F8A9AD"/>
                                     <TextBlock x:Name="TipsTitle" FontFamily="{StaticResource Display}" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                    <TextBlock x:Name="TipsSummary" Foreground="#CBD5E1" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="TipsSummary" Foreground="#D7D5D5" Margin="0,6,0,0" TextWrapping="Wrap"/>
                                     <WrapPanel Margin="0,12,0,0">
                                         <Border Background="#3A1518" CornerRadius="8" Padding="10,3" Margin="0,0,8,0">
                                             <TextBlock x:Name="TipsBad" Foreground="#F87171" FontSize="12" FontWeight="SemiBold"/>
@@ -1295,8 +1295,8 @@
                                         <Border Background="#33260B" CornerRadius="8" Padding="10,3" Margin="0,0,8,0">
                                             <TextBlock x:Name="TipsWarn" Foreground="#FBBF24" FontSize="12" FontWeight="SemiBold"/>
                                         </Border>
-                                        <Border Background="#0C2733" CornerRadius="8" Padding="10,3">
-                                            <TextBlock x:Name="TipsInfo" Foreground="#67E8F9" FontSize="12" FontWeight="SemiBold"/>
+                                        <Border Background="#1E1C1C" CornerRadius="8" Padding="10,3">
+                                            <TextBlock x:Name="TipsInfo" Foreground="#EE323C" FontSize="12" FontWeight="SemiBold"/>
                                         </Border>
                                     </WrapPanel>
                                 </StackPanel>
@@ -1308,7 +1308,7 @@
                                             <TextBlock Text="Revisar mi PC"/>
                                         </StackPanel>
                                     </Button>
-                                    <TextBlock x:Name="TipsCheckedAt" Foreground="#8892B0" FontSize="11" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                                    <TextBlock x:Name="TipsCheckedAt" Foreground="#9F9999" FontSize="11" HorizontalAlignment="Center" Margin="0,8,0,0"/>
                                 </StackPanel>
                             </Grid>
                         </Border>
@@ -1346,14 +1346,14 @@
                                                     <Border Background="{Binding Bg}" CornerRadius="6" Padding="7,1" VerticalAlignment="Center" Margin="0,0,8,0">
                                                         <TextBlock Text="{Binding LevelText}" Foreground="{Binding Fg}" FontSize="10.5" FontWeight="SemiBold"/>
                                                     </Border>
-                                                    <Border Visibility="{Binding SourceVisibility}" Background="#1A1F2A" CornerRadius="6" Padding="7,1" VerticalAlignment="Center">
+                                                    <Border Visibility="{Binding SourceVisibility}" Background="#211E1E" CornerRadius="6" Padding="7,1" VerticalAlignment="Center">
                                                         <TextBlock Text="{Binding Source}" Foreground="{StaticResource Muted}" FontSize="10.5"/>
                                                     </Border>
                                                 </WrapPanel>
                                                 <TextBlock Text="{Binding Detail}" Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,5,0,0" LineHeight="19"/>
                                                 <StackPanel Orientation="Horizontal" Margin="0,7,0,0" Visibility="{Binding AdviceVisibility}">
-                                                    <TextBlock Text="&#xE82F;" FontFamily="{StaticResource Icons}" Foreground="#C4B5FD" FontSize="12" VerticalAlignment="Top" Margin="0,2,0,0"/>
-                                                    <TextBlock Text="{Binding Advice}" Foreground="#C4B5FD" FontSize="12" Margin="7,0,0,0" TextWrapping="Wrap" MaxWidth="780"/>
+                                                    <TextBlock Text="&#xE82F;" FontFamily="{StaticResource Icons}" Foreground="#F9B9BC" FontSize="12" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                                                    <TextBlock Text="{Binding Advice}" Foreground="#F9B9BC" FontSize="12" Margin="7,0,0,0" TextWrapping="Wrap" MaxWidth="780"/>
                                                 </StackPanel>
                                             </StackPanel>
                                         </DockPanel>
@@ -1453,7 +1453,7 @@
                         <Border x:Name="DrvSearching" Style="{StaticResource CardBorder}" Margin="0,0,10,10" Visibility="Collapsed">
                             <DockPanel>
                                 <Grid Width="34" Height="34" DockPanel.Dock="Left">
-                                    <Ellipse Stroke="#1C2230" StrokeThickness="3.5"/>
+                                    <Ellipse Stroke="#242222" StrokeThickness="3.5"/>
                                     <Ellipse Stroke="{StaticResource AccentGrad}" StrokeThickness="3.5" StrokeDashArray="5 9" StrokeDashCap="Round" RenderTransformOrigin="0.5,0.5">
                                         <Ellipse.RenderTransform><RotateTransform x:Name="DrvSpinRot"/></Ellipse.RenderTransform>
                                     </Ellipse>
@@ -1485,11 +1485,11 @@
                                     <Border local:Motion.Stagger="True" Style="{StaticResource CardBorder}" Margin="0,0,0,8" Padding="18,12">
                                         <DockPanel>
                                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Toggle}" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" Margin="16,0,0,0"/>
-                                            <Border DockPanel.Dock="Right" Visibility="{Binding StatusVisibility}" Background="#1A1F2A" CornerRadius="8" Padding="10,3" VerticalAlignment="Center">
+                                            <Border DockPanel.Dock="Right" Visibility="{Binding StatusVisibility}" Background="#211E1E" CornerRadius="8" Padding="10,3" VerticalAlignment="Center">
                                                 <TextBlock Text="{Binding Status}" Foreground="{Binding StatusFg}" FontSize="12" FontWeight="SemiBold"/>
                                             </Border>
-                                            <Border DockPanel.Dock="Left" Style="{StaticResource IconBox}" Width="36" Height="36" Background="#0C2733">
-                                                <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="15" Foreground="#67E8F9"/>
+                                            <Border DockPanel.Dock="Left" Style="{StaticResource IconBox}" Width="36" Height="36" Background="#1E1C1C">
+                                                <TextBlock Text="{Binding Glyph}" Style="{StaticResource Icon}" FontSize="15" Foreground="#EE323C"/>
                                             </Border>
                                             <StackPanel Margin="12,0,10,0" VerticalAlignment="Center">
                                                 <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
@@ -1571,12 +1571,12 @@
                 <ScrollViewer x:Name="BeforeAfterPanel" Grid.Row="2" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" Padding="32,0,26,14">
                     <StackPanel x:Name="BAStack">
                         <!-- Resumen -->
-                        <Border CornerRadius="18" Padding="28,22" Margin="0,0,0,14" BorderThickness="1" BorderBrush="#352F66">
+                        <Border CornerRadius="18" Padding="28,22" Margin="0,0,0,14" BorderThickness="1" BorderBrush="#6C2929">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                    <GradientStop Color="#251B4D" Offset="0"/>
-                                    <GradientStop Color="#141A2E" Offset="0.55"/>
-                                    <GradientStop Color="#0A2E3A" Offset="1"/>
+                                    <GradientStop Color="#4B1D1D" Offset="0"/>
+                                    <GradientStop Color="#201D1D" Offset="0.55"/>
+                                    <GradientStop Color="#211E1E" Offset="1"/>
                                 </LinearGradientBrush>
                             </Border.Background>
                             <DockPanel>
@@ -1588,9 +1588,9 @@
                                     </StackPanel>
                                 </Button>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="DESDE QUE USAS ARGENTFAST" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
+                                    <TextBlock Text="DESDE QUE USAS ARGENTFAST" FontSize="11" FontWeight="Bold" Foreground="#F8A9AD"/>
                                     <TextBlock x:Name="BASince" FontFamily="{StaticResource Display}" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap"/>
-                                    <TextBlock x:Name="BASummary" Foreground="#CBD5E1" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="BASummary" Foreground="#D7D5D5" Margin="0,6,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>
@@ -1608,7 +1608,7 @@
                                                 <Border DockPanel.Dock="Right" Visibility="{Binding DeltaVisibility}" Background="{Binding DeltaBg}" CornerRadius="7" Padding="7,2" VerticalAlignment="Center">
                                                     <TextBlock Text="{Binding Delta}" Foreground="{Binding DeltaFg}" FontSize="11" FontWeight="Bold"/>
                                                 </Border>
-                                                <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource Icons}" Foreground="#A78BFA" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource Icons}" Foreground="#F68F94" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                                 <TextBlock Text="{Binding Label}" Style="{StaticResource Label}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                             </DockPanel>
                                             <Grid Margin="0,14,0,0">
@@ -1618,12 +1618,12 @@
                                                     <ColumnDefinition Width="*"/>
                                                 </Grid.ColumnDefinitions>
                                                 <StackPanel VerticalAlignment="Bottom">
-                                                    <TextBlock Text="ANTES" FontSize="9.5" FontWeight="Bold" Foreground="#4B5568"/>
+                                                    <TextBlock Text="ANTES" FontSize="9.5" FontWeight="Bold" Foreground="#5C5757"/>
                                                     <TextBlock Text="{Binding Before}" FontFamily="{StaticResource Display}" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Muted}"/>
                                                 </StackPanel>
-                                                <TextBlock Grid.Column="1" Text="&#xE72A;" FontFamily="{StaticResource Icons}" Foreground="#4B5568" FontSize="12" VerticalAlignment="Bottom" Margin="12,0,12,6"/>
+                                                <TextBlock Grid.Column="1" Text="&#xE72A;" FontFamily="{StaticResource Icons}" Foreground="#5C5757" FontSize="12" VerticalAlignment="Bottom" Margin="12,0,12,6"/>
                                                 <StackPanel Grid.Column="2" VerticalAlignment="Bottom">
-                                                    <TextBlock Text="AHORA" FontSize="9.5" FontWeight="Bold" Foreground="#A78BFA"/>
+                                                    <TextBlock Text="AHORA" FontSize="9.5" FontWeight="Bold" Foreground="#F68F94"/>
                                                     <TextBlock Text="{Binding After}" FontFamily="{StaticResource Display}" FontSize="24" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
                                                 </StackPanel>
                                             </Grid>
@@ -1639,7 +1639,7 @@
                             <StackPanel>
                                 <DockPanel Margin="0,0,0,10">
                                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Border Width="16" Height="4" CornerRadius="2" Background="#4B5568" VerticalAlignment="Center"/>
+                                        <Border Width="16" Height="4" CornerRadius="2" Background="#5C5757" VerticalAlignment="Center"/>
                                         <TextBlock Text="Antes de ArgentFast" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,14,0"/>
                                         <Border Width="16" Height="6" CornerRadius="3" Background="{StaticResource AccentGrad}" VerticalAlignment="Center"/>
                                         <TextBlock Text="Ahora" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,0,0"/>
@@ -1781,7 +1781,7 @@
                                             <StackPanel Margin="14,0,0,0">
                                                 <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14"/>
                                                 <TextBlock Text="{Binding Detail}" Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,3,0,0"/>
-                                                <TextBlock Text="{Binding Advice}" Visibility="{Binding AdviceVisibility}" Foreground="#C4B5FD"
+                                                <TextBlock Text="{Binding Advice}" Visibility="{Binding AdviceVisibility}" Foreground="#F9B9BC"
                                                            TextWrapping="Wrap" Margin="0,6,0,0" FontSize="12"/>
                                             </StackPanel>
                                         </DockPanel>
@@ -1841,7 +1841,7 @@
                                         <ItemsControl x:Name="VideoSteps" Margin="0,12,0,0">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <TextBlock Text="{Binding}" Foreground="#C4B5FD" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                                                    <TextBlock Text="{Binding}" Foreground="#F9B9BC" TextWrapping="Wrap" Margin="0,0,0,4"/>
                                                 </DataTemplate>
                                             </ItemsControl.ItemTemplate>
                                         </ItemsControl>
@@ -1858,7 +1858,7 @@
                                     </DockPanel>
                                     <TextBlock Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="20,4,0,0"
                                                Text="Usa el PC con normalidad. Cuando la pantalla se vaya a negro, pulsa «Pasó ahora» o Ctrl+Mayús+F12 (funciona dentro de juegos) y ArgentFast te dice qué lo causó."/>
-                                    <Border x:Name="VideoMarkCard" Background="#1A1F2A" CornerRadius="10" Padding="14,10" Margin="20,12,0,0" Visibility="Collapsed">
+                                    <Border x:Name="VideoMarkCard" Background="#211E1E" CornerRadius="10" Padding="14,10" Margin="20,12,0,0" Visibility="Collapsed">
                                         <StackPanel>
                                             <TextBlock x:Name="VideoMarkTitle" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                             <TextBlock x:Name="VideoMarkDetail" Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,3,0,0"/>
@@ -1882,7 +1882,7 @@
                                                 <StackPanel Margin="14,0,0,0">
                                                     <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14" TextWrapping="Wrap"/>
                                                     <TextBlock Text="{Binding Detail}" Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="0,3,0,0"/>
-                                                    <TextBlock Text="{Binding Advice}" Visibility="{Binding AdviceVisibility}" Foreground="#C4B5FD"
+                                                    <TextBlock Text="{Binding Advice}" Visibility="{Binding AdviceVisibility}" Foreground="#F9B9BC"
                                                                TextWrapping="Wrap" Margin="0,6,0,0" FontSize="12"/>
                                                 </StackPanel>
                                             </DockPanel>
@@ -1920,7 +1920,7 @@
                                             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                                                 <StackPanel Orientation="Horizontal">
                                                     <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
-                                                    <Border Background="#1A1F2A" CornerRadius="6" Padding="7,1" Margin="10,0,0,0">
+                                                    <Border Background="#211E1E" CornerRadius="6" Padding="7,1" Margin="10,0,0,0">
                                                         <TextBlock Text="{Binding Location}" Foreground="{StaticResource Sub}" FontSize="11"/>
                                                     </Border>
                                                 </StackPanel>
@@ -1960,7 +1960,7 @@
                                     <Border local:Motion.Stagger="True" Style="{StaticResource CardBorder}" Margin="0,0,0,8" Padding="18,12">
                                         <DockPanel>
                                             <CheckBox DockPanel.Dock="Right" Style="{StaticResource Toggle}" IsChecked="{Binding IsSelected}" VerticalAlignment="Center" Margin="16,0,0,0"/>
-                                            <Border DockPanel.Dock="Left" Style="{StaticResource IconBox}" Width="34" Height="34" Background="#0C2733"><TextBlock Text="&#xE896;" Style="{StaticResource Icon}" FontSize="14" Foreground="#67E8F9"/></Border>
+                                            <Border DockPanel.Dock="Left" Style="{StaticResource IconBox}" Width="34" Height="34" Background="#1E1C1C"><TextBlock Text="&#xE896;" Style="{StaticResource Icon}" FontSize="14" Foreground="#EE323C"/></Border>
                                             <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="{Binding Name}" FontWeight="SemiBold"/>
                                                 <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
@@ -2036,13 +2036,13 @@
                 <Border x:Name="RouteBar" Grid.Row="2" VerticalAlignment="Top" Height="2" Margin="32,-10,32,0" CornerRadius="1" Opacity="0"
                         Background="{StaticResource AccentGrad}" RenderTransformOrigin="0,0.5" IsHitTestVisible="False" Panel.ZIndex="5">
                     <Border.RenderTransform><ScaleTransform x:Name="RouteScale" ScaleX="0"/></Border.RenderTransform>
-                    <Border.Effect><DropShadowEffect Color="#8B5CF6" BlurRadius="10" ShadowDepth="0" Opacity="0.9"/></Border.Effect>
+                    <Border.Effect><DropShadowEffect Color="#EE2832" BlurRadius="10" ShadowDepth="0" Opacity="0.9"/></Border.Effect>
                 </Border>
                 <Grid x:Name="Skeleton" Grid.Row="2" Margin="32,0,32,14" Visibility="Collapsed" IsHitTestVisible="False" Panel.ZIndex="4" ClipToBounds="True">
                     <!-- Lista (secciones de ajustes, drivers, historial…) -->
                     <StackPanel x:Name="SkelList">
                         <UniformGrid Columns="2" Margin="0,0,0,16">
-                            <Border Height="92" CornerRadius="16" Margin="0,0,12,0" Background="#12161F" BorderBrush="#1C2230" BorderThickness="1">
+                            <Border Height="92" CornerRadius="16" Margin="0,0,12,0" Background="#171616" BorderBrush="#242222" BorderThickness="1">
                                 <DockPanel Margin="18,0">
                                     <Border DockPanel.Dock="Left" Width="50" Height="50" CornerRadius="14" Background="{StaticResource SkelBrush}"/>
                                     <StackPanel VerticalAlignment="Center" Margin="16,0,0,0">
@@ -2051,7 +2051,7 @@
                                     </StackPanel>
                                 </DockPanel>
                             </Border>
-                            <Border Height="92" CornerRadius="16" Background="#12161F" BorderBrush="#1C2230" BorderThickness="1">
+                            <Border Height="92" CornerRadius="16" Background="#171616" BorderBrush="#242222" BorderThickness="1">
                                 <DockPanel Margin="18,0">
                                     <Border DockPanel.Dock="Left" Width="50" Height="50" CornerRadius="14" Background="{StaticResource SkelBrush}"/>
                                     <StackPanel VerticalAlignment="Center" Margin="16,0,0,0">
@@ -2069,7 +2069,7 @@
                         <ItemsControl x:Name="SkelRows">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Border Height="78" CornerRadius="14" Margin="0,0,0,10" Background="#12161F" BorderBrush="#1C2230" BorderThickness="1">
+                                    <Border Height="78" CornerRadius="14" Margin="0,0,0,10" Background="#171616" BorderBrush="#242222" BorderThickness="1">
                                         <DockPanel Margin="20,0">
                                             <Border DockPanel.Dock="Right" Width="46" Height="24" CornerRadius="12" Background="{StaticResource SkelBrush}"/>
                                             <Border DockPanel.Dock="Right" Width="86" Height="22" CornerRadius="8" Background="{StaticResource SkelBrush}" Margin="0,0,20,0"/>
@@ -2088,7 +2088,7 @@
                     </StackPanel>
                     <!-- Tarjetas (Inicio, Consejos, Modo juego…) -->
                     <StackPanel x:Name="SkelGrid" Visibility="Collapsed">
-                        <Border Height="190" CornerRadius="18" Background="#12161F" BorderBrush="#1C2230" BorderThickness="1" Margin="0,0,0,16">
+                        <Border Height="190" CornerRadius="18" Background="#171616" BorderBrush="#242222" BorderThickness="1" Margin="0,0,0,16">
                             <DockPanel Margin="30,0">
                                 <Border DockPanel.Dock="Left" Width="120" Height="120" CornerRadius="60" Background="{StaticResource SkelBrush}"/>
                                 <Border DockPanel.Dock="Right" Width="170" Height="44" CornerRadius="12" Background="{StaticResource SkelBrush}"/>
@@ -2114,7 +2114,7 @@
                 </Grid>
 
                 <!-- ===== Barra de acciones ===== -->
-                <Border x:Name="ActionBar" Grid.Row="3" Margin="32,4,32,18" Padding="20,14" CornerRadius="16" Background="#11151D"
+                <Border x:Name="ActionBar" Grid.Row="3" Margin="32,4,32,18" Padding="20,14" CornerRadius="16" Background="#161414"
                         BorderBrush="{StaticResource LineStrong}" BorderThickness="1">
                     <Border.Effect>
                         <DropShadowEffect Color="Black" BlurRadius="24" ShadowDepth="4" Opacity="0.45"/>
@@ -2136,7 +2136,7 @@
                             </Button>
                         </StackPanel>
                         <Border Style="{StaticResource IconBox}" DockPanel.Dock="Left" Width="36" Height="36" CornerRadius="10">
-                            <TextBlock x:Name="SelectionCount" Text="0" FontWeight="Bold" Foreground="#C4B5FD" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="SelectionCount" Text="0" FontWeight="Bold" Foreground="#F9B9BC" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                         <StackPanel VerticalAlignment="Center" Margin="12,0,0,0">
                             <TextBlock x:Name="SelectionText" FontWeight="SemiBold" Text="Ningún ajuste seleccionado"/>
@@ -2153,7 +2153,7 @@
 
         <!-- Notificación -->
         <Border x:Name="Toast" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,52,32,0" MaxWidth="440"
-                CornerRadius="14" Background="#F21A1F2A" BorderBrush="#343C50" BorderThickness="1" Opacity="0" IsHitTestVisible="False">
+                CornerRadius="14" Background="#F2211E1E" BorderBrush="#3F3A3A" BorderThickness="1" Opacity="0" IsHitTestVisible="False">
             <Border.RenderTransform><TranslateTransform x:Name="ToastX"/></Border.RenderTransform>
             <Border.Effect><DropShadowEffect Color="Black" BlurRadius="28" ShadowDepth="8" Direction="270" Opacity="0.55"/></Border.Effect>
             <Grid>
@@ -2161,11 +2161,11 @@
                     <Border Width="30" Height="30" CornerRadius="9" VerticalAlignment="Top">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#3A2A7A" Offset="0"/>
-                                <GradientStop Color="#0E3D4D" Offset="1"/>
+                                <GradientStop Color="#772D2D" Offset="0"/>
+                                <GradientStop Color="#421919" Offset="1"/>
                             </LinearGradientBrush>
                         </Border.Background>
-                        <TextBlock Text="&#xE946;" FontFamily="{StaticResource Icons}" Foreground="#C4B5FD" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <TextBlock Text="&#xE946;" FontFamily="{StaticResource Icons}" Foreground="#F9B9BC" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <TextBlock x:Name="ToastText" Margin="12,0,0,0" TextWrapping="Wrap" MaxWidth="360" VerticalAlignment="Center" LineHeight="19"/>
                 </StackPanel>
@@ -2176,7 +2176,7 @@
         </Border>
 
         <!-- Trabajo en curso -->
-        <Grid x:Name="BusyOverlay" Background="#B307090D" Visibility="Collapsed">
+        <Grid x:Name="BusyOverlay" Background="#B30A0909" Visibility="Collapsed">
             <Border x:Name="BusyCard" Style="{StaticResource CardBorder}" local:Motion.Hover="False" HorizontalAlignment="Center" VerticalAlignment="Center"
                     Padding="38,30,38,26" Width="460" CornerRadius="18">
                 <Border.Effect><DropShadowEffect Color="Black" BlurRadius="40" ShadowDepth="12" Direction="270" Opacity="0.6"/></Border.Effect>
@@ -2185,22 +2185,22 @@
                         <Ellipse Margin="-10">
                             <Ellipse.Fill>
                                 <RadialGradientBrush>
-                                    <GradientStop Color="#448B5CF6" Offset="0.4"/>
-                                    <GradientStop Color="#008B5CF6" Offset="1"/>
+                                    <GradientStop Color="#44EE2832" Offset="0.4"/>
+                                    <GradientStop Color="#00EE2832" Offset="1"/>
                                 </RadialGradientBrush>
                             </Ellipse.Fill>
                         </Ellipse>
                         <Grid x:Name="BusySpinner">
                             <!-- Ondas de pulso -->
-                            <Ellipse x:Name="Ripple1" Stroke="#8B5CF6" StrokeThickness="1.5" Opacity="0" RenderTransformOrigin="0.5,0.5" Margin="14">
+                            <Ellipse x:Name="Ripple1" Stroke="#EE2832" StrokeThickness="1.5" Opacity="0" RenderTransformOrigin="0.5,0.5" Margin="14">
                                 <Ellipse.RenderTransform><ScaleTransform x:Name="Rip1S"/></Ellipse.RenderTransform>
                             </Ellipse>
-                            <Ellipse x:Name="Ripple2" Stroke="#22D3EE" StrokeThickness="1.5" Opacity="0" RenderTransformOrigin="0.5,0.5" Margin="14">
+                            <Ellipse x:Name="Ripple2" Stroke="#CE111A" StrokeThickness="1.5" Opacity="0" RenderTransformOrigin="0.5,0.5" Margin="14">
                                 <Ellipse.RenderTransform><ScaleTransform x:Name="Rip2S"/></Ellipse.RenderTransform>
                             </Ellipse>
                             <!-- Pistas -->
-                            <Ellipse Margin="8" Stroke="#1A2030" StrokeThickness="3"/>
-                            <Ellipse Margin="19" Stroke="#161B28" StrokeThickness="2"/>
+                            <Ellipse Margin="8" Stroke="#232121" StrokeThickness="3"/>
+                            <Ellipse Margin="19" Stroke="#1E1B1B" StrokeThickness="2"/>
                             <!-- Cometas (se dibujan en código) -->
                             <Grid x:Name="CometOuter" Margin="8" RenderTransformOrigin="0.5,0.5">
                                 <Grid.RenderTransform><RotateTransform x:Name="RotOuter"/></Grid.RenderTransform>
@@ -2211,7 +2211,7 @@
                             <!-- Dragón que respira -->
                             <Image x:Name="BusyMark" Source="pack://application:,,,/mark-bold.png" Width="44" Height="44" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5">
                                 <Image.RenderTransform><ScaleTransform x:Name="BreathS"/></Image.RenderTransform>
-                                <Image.Effect><DropShadowEffect Color="#8B5CF6" BlurRadius="14" ShadowDepth="0" Opacity="0.6"/></Image.Effect>
+                                <Image.Effect><DropShadowEffect Color="#EE2832" BlurRadius="14" ShadowDepth="0" Opacity="0.6"/></Image.Effect>
                             </Image>
                         </Grid>
                         <Grid x:Name="BusyDone" Visibility="Collapsed">
@@ -2225,9 +2225,9 @@
 
                     <!-- Sin total conocido: barra indeterminada -->
                     <Grid x:Name="BusyIndeterminate" Height="4" Margin="0,20,0,0" ClipToBounds="True">
-                        <Border CornerRadius="2" Background="#1C2230"/>
+                        <Border CornerRadius="2" Background="#242222"/>
                         <Border Width="150" CornerRadius="2" HorizontalAlignment="Left" Background="{StaticResource AccentGrad}">
-                            <Border.Effect><DropShadowEffect Color="#8B5CF6" BlurRadius="8" ShadowDepth="0" Opacity="0.8"/></Border.Effect>
+                            <Border.Effect><DropShadowEffect Color="#EE2832" BlurRadius="8" ShadowDepth="0" Opacity="0.8"/></Border.Effect>
                             <Border.RenderTransform><TranslateTransform x:Name="Seg1X" X="-150"/></Border.RenderTransform>
                         </Border>
                         <Border Width="60" CornerRadius="2" HorizontalAlignment="Left" Background="{StaticResource AccentGrad}" Opacity="0.75">
@@ -2238,13 +2238,13 @@
                     <!-- Con total: progreso real, contador y lista de lo último hecho -->
                     <StackPanel x:Name="BusyProgressBox" Margin="0,20,0,0" Visibility="Collapsed">
                         <DockPanel>
-                            <TextBlock x:Name="BusyPct" DockPanel.Dock="Right" FontWeight="Bold" Foreground="#C4B5FD" FontSize="13"/>
+                            <TextBlock x:Name="BusyPct" DockPanel.Dock="Right" FontWeight="Bold" Foreground="#F9B9BC" FontSize="13"/>
                             <TextBlock x:Name="BusyCount" Foreground="{StaticResource Sub}" FontSize="12" VerticalAlignment="Center"/>
                         </DockPanel>
                         <Grid x:Name="BusyTrack" Height="6" Margin="0,8,0,0">
-                            <Border CornerRadius="3" Background="#1C2230"/>
+                            <Border CornerRadius="3" Background="#242222"/>
                             <Border x:Name="BusyFill" CornerRadius="3" Background="{StaticResource AccentGrad}" HorizontalAlignment="Left" Width="0">
-                                <Border.Effect><DropShadowEffect Color="#8B5CF6" BlurRadius="10" ShadowDepth="0" Opacity="0.7"/></Border.Effect>
+                                <Border.Effect><DropShadowEffect Color="#EE2832" BlurRadius="10" ShadowDepth="0" Opacity="0.7"/></Border.Effect>
                             </Border>
                             <Border x:Name="BusySheenClip" HorizontalAlignment="Left" Width="{Binding ActualWidth, ElementName=BusyFill}" CornerRadius="3" ClipToBounds="True">
                                 <Border Width="70" HorizontalAlignment="Left">
@@ -2284,7 +2284,7 @@
         </Grid>
 
         <!-- Vista previa de cambios -->
-        <Grid x:Name="PreviewOverlay" Background="#B307090D" Visibility="Collapsed">
+        <Grid x:Name="PreviewOverlay" Background="#B30A0909" Visibility="Collapsed">
             <Border x:Name="PreviewCard" Style="{StaticResource CardBorder}" local:Motion.Hover="False" MaxWidth="900" Margin="48,28"
                     Padding="0" CornerRadius="18" VerticalAlignment="Stretch">
                 <Border.Effect><DropShadowEffect Color="Black" BlurRadius="40" ShadowDepth="12" Direction="270" Opacity="0.6"/></Border.Effect>
@@ -2299,9 +2299,9 @@
                     <Border CornerRadius="18,18,0,0" Padding="28,22,28,18" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
                         <Border.Background>
                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-                                <GradientStop Color="#221A45" Offset="0"/>
-                                <GradientStop Color="#141A2A" Offset="0.6"/>
-                                <GradientStop Color="#0C2633" Offset="1"/>
+                                <GradientStop Color="#451A1A" Offset="0"/>
+                                <GradientStop Color="#1E1B1B" Offset="0.6"/>
+                                <GradientStop Color="#1E1C1C" Offset="1"/>
                             </LinearGradientBrush>
                         </Border.Background>
                         <StackPanel>
@@ -2311,23 +2311,23 @@
                                     <TextBlock Text="&#xE7B3;" FontFamily="{StaticResource Icons}" FontSize="22" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                 </Border>
                                 <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
-                                    <TextBlock Text="VISTA PREVIA DE CAMBIOS" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
+                                    <TextBlock Text="VISTA PREVIA DE CAMBIOS" FontSize="11" FontWeight="Bold" Foreground="#F8A9AD"/>
                                     <TextBlock x:Name="PreviewTitle" FontFamily="{StaticResource Display}" FontSize="22" FontWeight="Bold" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </DockPanel>
-                            <TextBlock x:Name="PreviewSub" Foreground="#CBD5E1" Margin="0,12,0,0" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="PreviewSub" Foreground="#D7D5D5" Margin="0,12,0,0" TextWrapping="Wrap"/>
                             <WrapPanel Margin="0,12,0,0">
-                                <Border Background="#1E1938" CornerRadius="8" Padding="10,4" Margin="0,0,8,6">
-                                    <TextBlock x:Name="PvCount" Foreground="#C4B5FD" FontSize="12" FontWeight="SemiBold"/>
+                                <Border Background="#3B1616" CornerRadius="8" Padding="10,4" Margin="0,0,8,6">
+                                    <TextBlock x:Name="PvCount" Foreground="#F9B9BC" FontSize="12" FontWeight="SemiBold"/>
                                 </Border>
-                                <Border x:Name="PvRebootChip" Background="#1A1F2A" CornerRadius="8" Padding="10,4" Margin="0,0,8,6">
-                                    <TextBlock x:Name="PvReboot" Foreground="#CBD5E1" FontSize="12" FontWeight="SemiBold"/>
+                                <Border x:Name="PvRebootChip" Background="#211E1E" CornerRadius="8" Padding="10,4" Margin="0,0,8,6">
+                                    <TextBlock x:Name="PvReboot" Foreground="#D7D5D5" FontSize="12" FontWeight="SemiBold"/>
                                 </Border>
                                 <Border x:Name="PvKernelChip" Background="#33260B" CornerRadius="8" Padding="10,4" Margin="0,0,8,6">
                                     <TextBlock x:Name="PvKernel" Foreground="#FBBF24" FontSize="12" FontWeight="SemiBold"/>
                                 </Border>
-                                <Border x:Name="PvActiveChip" Background="#0C2733" CornerRadius="8" Padding="10,4" Margin="0,0,8,6">
-                                    <TextBlock x:Name="PvActive" Foreground="#67E8F9" FontSize="12" FontWeight="SemiBold"/>
+                                <Border x:Name="PvActiveChip" Background="#1E1C1C" CornerRadius="8" Padding="10,4" Margin="0,0,8,6">
+                                    <TextBlock x:Name="PvActive" Foreground="#EE323C" FontSize="12" FontWeight="SemiBold"/>
                                 </Border>
                                 <Border Background="#0F2E24" CornerRadius="8" Padding="10,4" Margin="0,0,8,6">
                                     <TextBlock Text="✓ Todo se puede deshacer" Foreground="#34D399" FontSize="12" FontWeight="SemiBold"/>
@@ -2350,14 +2350,14 @@
                                     <StackPanel Margin="0,4,8,6">
                                         <DockPanel Margin="2,6,0,8">
                                             <TextBlock DockPanel.Dock="Right" Text="{Binding CountText}" Foreground="{StaticResource Muted}" FontSize="11" VerticalAlignment="Center"/>
-                                            <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource Icons}" Foreground="#A78BFA" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                            <TextBlock Text="{Binding Glyph}" FontFamily="{StaticResource Icons}" Foreground="#F68F94" FontSize="13" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                             <TextBlock Text="{Binding Name}" FontFamily="{StaticResource Display}" FontSize="15" FontWeight="Bold" VerticalAlignment="Center"/>
                                         </DockPanel>
                                         <ItemsControl ItemsSource="{Binding Items}">
                                             <ItemsControl.ItemTemplate>
                                                 <DataTemplate>
-                                                    <Border local:Motion.Stagger="True" Margin="0,0,0,8" Padding="16,11" CornerRadius="12" Background="#12161F"
-                                                            BorderBrush="#222836" BorderThickness="1" Opacity="{Binding ItemOpacity}">
+                                                    <Border local:Motion.Stagger="True" Margin="0,0,0,8" Padding="16,11" CornerRadius="12" Background="#171616"
+                                                            BorderBrush="#2A2727" BorderThickness="1" Opacity="{Binding ItemOpacity}">
                                                         <StackPanel>
                                                             <DockPanel>
                                                                 <CheckBox DockPanel.Dock="Right" Style="{StaticResource Toggle}" IsChecked="{Binding Include}" VerticalAlignment="Top" Margin="14,0,0,0"
@@ -2368,7 +2368,7 @@
                                                                         <Border Background="{Binding RiskBg}" CornerRadius="6" Padding="7,1" Margin="0,0,6,0" VerticalAlignment="Center">
                                                                             <TextBlock Text="{Binding RiskText}" Foreground="{Binding RiskFg}" FontSize="10.5" FontWeight="SemiBold"/>
                                                                         </Border>
-                                                                        <Border Visibility="{Binding RestartVisibility}" Background="#1A1F2A" CornerRadius="6" Padding="7,1" Margin="0,0,6,0" VerticalAlignment="Center">
+                                                                        <Border Visibility="{Binding RestartVisibility}" Background="#211E1E" CornerRadius="6" Padding="7,1" Margin="0,0,6,0" VerticalAlignment="Center">
                                                                             <TextBlock Text="{Binding RestartText}" Foreground="{StaticResource Sub}" FontSize="10.5"/>
                                                                         </Border>
                                                                         <Border Visibility="{Binding KernelVisibility}" Background="#33260B" CornerRadius="6" Padding="7,1" VerticalAlignment="Center">
@@ -2380,12 +2380,12 @@
                                                                     <Button Style="{StaticResource Link}" Content="{Binding DetailsLabel}" Tag="{Binding}" Click="PreviewDetails_Click" HorizontalAlignment="Left" Margin="0,7,0,0"/>
                                                                 </StackPanel>
                                                             </DockPanel>
-                                                            <Border Visibility="{Binding DetailsVisibility}" Background="#0A0D13" CornerRadius="8" Padding="12,9" Margin="0,9,0,0"
-                                                                    BorderBrush="#1C2230" BorderThickness="1">
+                                                            <Border Visibility="{Binding DetailsVisibility}" Background="#0E0D0D" CornerRadius="8" Padding="12,9" Margin="0,9,0,0"
+                                                                    BorderBrush="#242222" BorderThickness="1">
                                                                 <ItemsControl ItemsSource="{Binding Ops}">
                                                                     <ItemsControl.ItemTemplate>
                                                                         <DataTemplate>
-                                                                            <TextBlock Text="{Binding}" FontFamily="Cascadia Mono, Consolas" FontSize="11" Foreground="#A7B4C8" TextWrapping="Wrap" Margin="0,2"/>
+                                                                            <TextBlock Text="{Binding}" FontFamily="Cascadia Mono, Consolas" FontSize="11" Foreground="#BAB5B5" TextWrapping="Wrap" Margin="0,2"/>
                                                                         </DataTemplate>
                                                                     </ItemsControl.ItemTemplate>
                                                                 </ItemsControl>
@@ -2402,7 +2402,7 @@
                     </ScrollViewer>
 
                     <!-- Pie -->
-                    <Border Grid.Row="2" Padding="28,14" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" CornerRadius="0,0,18,18" Background="#0F131B">
+                    <Border Grid.Row="2" Padding="28,14" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" CornerRadius="0,0,18,18" Background="#141313">
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
                                 <Button Content="Cancelar" Click="PreviewCancel_Click" Padding="16,9"/>
@@ -2432,7 +2432,7 @@
         </Grid>
 
         <!-- Confirmación de cambio de frecuencia -->
-        <Grid x:Name="HzOverlay" Background="#B307090D" Visibility="Collapsed">
+        <Grid x:Name="HzOverlay" Background="#B30A0909" Visibility="Collapsed">
             <Border x:Name="HzCard" Style="{StaticResource CardBorder}" local:Motion.Hover="False" Width="460" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="30,26" CornerRadius="18">
                 <Border.Effect><DropShadowEffect Color="Black" BlurRadius="40" ShadowDepth="12" Direction="270" Opacity="0.6"/></Border.Effect>
                 <StackPanel>
@@ -2440,9 +2440,9 @@
                         <TextBlock Text="&#xE7F4;" FontFamily="{StaticResource Icons}" FontSize="22" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
                     <TextBlock x:Name="HzTitle" FontFamily="{StaticResource Display}" FontSize="21" FontWeight="Bold" Margin="0,16,0,0" TextWrapping="Wrap"/>
-                    <TextBlock x:Name="HzText" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,6,0,0" LineHeight="20"/>
+                    <TextBlock x:Name="HzText" Foreground="#D7D5D5" TextWrapping="Wrap" Margin="0,6,0,0" LineHeight="20"/>
                     <Grid Height="4" Margin="0,18,0,0">
-                        <Border CornerRadius="2" Background="#1C2230"/>
+                        <Border CornerRadius="2" Background="#242222"/>
                         <Border x:Name="HzBar" CornerRadius="2" Background="{StaticResource AccentGrad}" HorizontalAlignment="Left" Width="400"/>
                     </Grid>
                     <DockPanel Margin="0,20,0,0" LastChildFill="False">
@@ -2454,7 +2454,7 @@
         </Grid>
 
         <!-- Aviso de reinicio necesario -->
-        <Grid x:Name="RebootOverlay" Background="#B307090D" Visibility="Collapsed">
+        <Grid x:Name="RebootOverlay" Background="#B30A0909" Visibility="Collapsed">
             <Border x:Name="RebootCard" Style="{StaticResource CardBorder}" local:Motion.Hover="False" Width="520" HorizontalAlignment="Center" VerticalAlignment="Center"
                     Padding="32,28" CornerRadius="18" BorderBrush="#6B5216">
                 <Border.Effect><DropShadowEffect Color="Black" BlurRadius="40" ShadowDepth="12" Direction="270" Opacity="0.6"/></Border.Effect>
@@ -2478,8 +2478,8 @@
                             <TextBlock x:Name="RebootTitle" FontFamily="{StaticResource Display}" FontSize="21" FontWeight="Bold" Margin="0,2,0,0" TextWrapping="Wrap"/>
                         </StackPanel>
                     </DockPanel>
-                    <TextBlock x:Name="RebootText" Foreground="#CBD5E1" TextWrapping="Wrap" Margin="0,16,0,0" LineHeight="20"/>
-                    <Border Background="#0E1118" CornerRadius="12" Padding="14,10" Margin="0,16,0,0" BorderBrush="{StaticResource Line}" BorderThickness="1">
+                    <TextBlock x:Name="RebootText" Foreground="#D7D5D5" TextWrapping="Wrap" Margin="0,16,0,0" LineHeight="20"/>
+                    <Border Background="#121111" CornerRadius="12" Padding="14,10" Margin="0,16,0,0" BorderBrush="{StaticResource Line}" BorderThickness="1">
                         <StackPanel>
                             <ItemsControl x:Name="RebootList">
                                 <ItemsControl.ItemTemplate>
@@ -2517,16 +2517,16 @@
             <Ellipse Width="760" Height="560" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-280,-220,0" IsHitTestVisible="False" Opacity="0.25">
                 <Ellipse.Fill>
                     <RadialGradientBrush>
-                        <GradientStop Color="#7C3AED" Offset="0"/>
-                        <GradientStop Color="#007C3AED" Offset="1"/>
+                        <GradientStop Color="#DE141E" Offset="0"/>
+                        <GradientStop Color="#00DE141E" Offset="1"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
             </Ellipse>
             <Ellipse Width="700" Height="500" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-200,0,0,-280" IsHitTestVisible="False" Opacity="0.16">
                 <Ellipse.Fill>
                     <RadialGradientBrush>
-                        <GradientStop Color="#06B6D4" Offset="0"/>
-                        <GradientStop Color="#0006B6D4" Offset="1"/>
+                        <GradientStop Color="#A50D15" Offset="0"/>
+                        <GradientStop Color="#00A50D15" Offset="1"/>
                     </RadialGradientBrush>
                 </Ellipse.Fill>
             </Ellipse>
@@ -2535,8 +2535,8 @@
                     <Ellipse x:Name="SplashGlow" Margin="-50" IsHitTestVisible="False">
                         <Ellipse.Fill>
                             <RadialGradientBrush>
-                                <GradientStop Color="#667C3AED" Offset="0.35"/>
-                                <GradientStop Color="#007C3AED" Offset="1"/>
+                                <GradientStop Color="#66DE141E" Offset="0.35"/>
+                                <GradientStop Color="#00DE141E" Offset="1"/>
                             </RadialGradientBrush>
                         </Ellipse.Fill>
                     </Ellipse>
@@ -2551,9 +2551,9 @@
                            HorizontalAlignment="Center" Margin="0,4,0,0" Opacity="0"/>
                 <StackPanel x:Name="SplashProgress" Opacity="0">
                     <Grid Width="260" Height="4" Margin="0,34,0,0">
-                        <Border CornerRadius="2" Background="#1C2230"/>
+                        <Border CornerRadius="2" Background="#242222"/>
                         <Border x:Name="SplashBar" CornerRadius="2" Background="{StaticResource AccentGrad}" HorizontalAlignment="Left" Width="0">
-                            <Border.Effect><DropShadowEffect Color="#8B5CF6" BlurRadius="10" ShadowDepth="0" Opacity="0.8"/></Border.Effect>
+                            <Border.Effect><DropShadowEffect Color="#EE2832" BlurRadius="10" ShadowDepth="0" Opacity="0.8"/></Border.Effect>
                         </Border>
                     </Grid>
                     <TextBlock x:Name="SplashStatus" Text="Iniciando…" Foreground="{StaticResource Sub}" FontSize="12" HorizontalAlignment="Center" Margin="0,12,0,0"/>

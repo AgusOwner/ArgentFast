@@ -13,7 +13,7 @@ static class Ink
 {
     public static readonly Typeface Ui = new(new FontFamily("Segoe UI Variable Text, Segoe UI"), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
     public static readonly Typeface UiBold = new(new FontFamily("Segoe UI Variable Text, Segoe UI"), FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
-    public static readonly Brush Muted = Palette.B("#64748B"), Sub = Palette.B("#94A3B8"), Text = Palette.B("#F1F5F9");
+    public static readonly Brush Muted = Palette.B("#7B7474"), Sub = Palette.B("#A9A3A3"), Text = Palette.B("#F5F5F5");
     public static readonly Brush Amber = Palette.B("#FBBF24"), Red = Palette.B("#F87171");
 
     public static FormattedText Fmt(Visual v, string s, double size, Brush b, bool bold = false) =>
@@ -48,8 +48,8 @@ public class LineChart : FrameworkElement
     public bool Compact { get; set; }
     /// <summary>En modo en vivo, el eje X abarca siempre este número de muestras (los datos entran por la derecha).</summary>
     public int Capacity { get; set; }
-    public Color ColorA { get; set; } = Color.FromRgb(0x8B, 0x5C, 0xF6);
-    public Color ColorB { get; set; } = Color.FromRgb(0x06, 0xB6, 0xD4);
+    public Color ColorA { get; set; } = Color.FromRgb(0xEE, 0x28, 0x32);
+    public Color ColorB { get; set; } = Color.FromRgb(0xA5, 0x0D, 0x15);
 
     int _hover = -1;
     Rect _plot;
@@ -95,11 +95,11 @@ public class LineChart : FrameworkElement
         // 5 divisiones si el máximo es 5·10ⁿ o 2,5·10ⁿ, para que la escala salga en números redondos.
         double mant = max / Math.Pow(10, Math.Floor(Math.Log10(max)));
         int ticks = Compact ? 2 : (Math.Abs(mant - 5) < 1e-6 || Math.Abs(mant - 2.5) < 1e-6) ? 5 : 4;
-        var grid = Ink.P(new SolidColorBrush(Color.FromArgb(34, 148, 163, 184)), 1, 1, 4);
+        var grid = Ink.P(new SolidColorBrush(Color.FromArgb(34, 169, 163, 163)), 1, 1, 4);
         for (int i = 0; i <= ticks; i++)
         {
             double y = Math.Round(plot.Bottom - (double)i / ticks * plot.Height) + 0.5;
-            dc.DrawLine(i == 0 ? Ink.P(new SolidColorBrush(Color.FromArgb(60, 148, 163, 184)), 1) : grid, new Point(plot.Left, y), new Point(plot.Right, y));
+            dc.DrawLine(i == 0 ? Ink.P(new SolidColorBrush(Color.FromArgb(60, 169, 163, 163)), 1) : grid, new Point(plot.Left, y), new Point(plot.Right, y));
             if (!Compact)
             {
                 var t = Ink.Fmt(this, F(max * i / ticks), 10, Ink.Muted);
@@ -162,7 +162,7 @@ public class LineChart : FrameworkElement
             {
                 var t = Ink.Fmt(this, "límite " + F(Threshold), 10, Ink.Amber, true);
                 var r = new Rect(plot.Left + 6, ty - t.Height - 5, t.Width + 10, t.Height + 2);
-                dc.DrawRoundedRectangle(new SolidColorBrush(Color.FromArgb(220, 20, 24, 33)), null, r, 4, 4);
+                dc.DrawRoundedRectangle(new SolidColorBrush(Color.FromArgb(220, 25, 23, 23)), null, r, 4, 4);
                 dc.DrawText(t, new Point(r.Left + 5, r.Top + 1));
             }
             // Muestras por encima del límite
@@ -217,7 +217,7 @@ public class LineChart : FrameworkElement
         if (_hover >= 0 && _hover < _pts.Count && Progress >= 0.999)
         {
             var p = _pts[_hover];
-            dc.DrawLine(Ink.P(new SolidColorBrush(Color.FromArgb(90, 203, 213, 225)), 1), new Point(p.X, plot.Top), new Point(p.X, plot.Bottom));
+            dc.DrawLine(Ink.P(new SolidColorBrush(Color.FromArgb(90, 215, 213, 213)), 1), new Point(p.X, plot.Top), new Point(p.X, plot.Bottom));
             dc.DrawEllipse(new SolidColorBrush(Ink.A(ColorB, 70)), null, p, 9, 9);
             dc.DrawEllipse(Brushes.White, new Pen(new SolidColorBrush(ColorB), 2), p, 4, 4);
 
@@ -227,7 +227,7 @@ public class LineChart : FrameworkElement
             double bx = p.X + 14 + bw > W ? p.X - 14 - bw : p.X + 14;
             double by = Math.Clamp(p.Y - bh / 2, 0, Math.Max(0, H - bh));
             var box = new Rect(bx, by, bw, bh);
-            dc.DrawRoundedRectangle(new SolidColorBrush(Color.FromArgb(245, 24, 29, 40)), Ink.P(new SolidColorBrush(Color.FromArgb(255, 52, 60, 80)), 1), box, 8, 8);
+            dc.DrawRoundedRectangle(new SolidColorBrush(Color.FromArgb(245, 31, 28, 28)), Ink.P(new SolidColorBrush(Color.FromArgb(255, 63, 58, 58)), 1), box, 8, 8);
             dc.DrawText(t1, new Point(bx + 10, by + 6));
             dc.DrawText(t2, new Point(bx + 10, by + 6 + t1.Height));
         }
@@ -304,7 +304,7 @@ public class BarChart : FrameworkElement
         Severity.Ok => (Color.FromRgb(0x10, 0xB9, 0x81), Color.FromRgb(0x34, 0xD3, 0x99)),
         Severity.Warn => (Color.FromRgb(0xF5, 0x9E, 0x0B), Color.FromRgb(0xFB, 0xBF, 0x24)),
         Severity.Bad => (Color.FromRgb(0xEF, 0x44, 0x44), Color.FromRgb(0xF8, 0x71, 0x71)),
-        _ => (Color.FromRgb(0x8B, 0x5C, 0xF6), Color.FromRgb(0x06, 0xB6, 0xD4))
+        _ => (Color.FromRgb(0xEE, 0x28, 0x32), Color.FromRgb(0xA5, 0x0D, 0x15))
     };
 
     protected override void OnRender(DrawingContext dc)
@@ -315,7 +315,7 @@ public class BarChart : FrameworkElement
         double labelW = Math.Min(190, W * 0.32), valueW = 120;
         double trackX = labelW, trackW = Math.Max(10, W - labelW - valueW);
         double max = Math.Max(_items.Max(i => i.Value), 1e-9);
-        var track = new SolidColorBrush(Color.FromRgb(0x1C, 0x22, 0x30));
+        var track = new SolidColorBrush(Color.FromRgb(0x24, 0x22, 0x22));
 
         for (int i = 0; i < _items.Count; i++)
         {
@@ -340,7 +340,7 @@ public class BarChart : FrameworkElement
                 dc.DrawRoundedRectangle(new SolidColorBrush(Ink.A(b, 40)), null, new Rect(trackX, cy - 7, w, 14), 7, 7);
                 dc.DrawRoundedRectangle(fill, null, new Rect(trackX, cy - 4, w, 8), 4, 4);
             }
-            var val = Ink.Fmt(this, it.Display, 12.5, new SolidColorBrush(Color.FromArgb((byte)(255 * p), 0xF1, 0xF5, 0xF9)), true);
+            var val = Ink.Fmt(this, it.Display, 12.5, new SolidColorBrush(Color.FromArgb((byte)(255 * p), 0xF5, 0xF5, 0xF5)), true);
             dc.DrawText(val, new Point(W - val.Width, cy - val.Height / 2));
         }
     }
@@ -390,9 +390,9 @@ public class CompareChart : FrameworkElement
         if (_rows.Count == 0) return;
         double labelW = Math.Min(170, W * 0.28), valueW = 130;
         double trackX = labelW, trackW = Math.Max(10, W - labelW - valueW);
-        var track = new SolidColorBrush(Color.FromRgb(0x1C, 0x22, 0x30));
-        var before = new SolidColorBrush(Color.FromRgb(0x4B, 0x55, 0x68));
-        var after = new LinearGradientBrush(Color.FromRgb(0x8B, 0x5C, 0xF6), Color.FromRgb(0x06, 0xB6, 0xD4), 0);
+        var track = new SolidColorBrush(Color.FromRgb(0x24, 0x22, 0x22));
+        var before = new SolidColorBrush(Color.FromRgb(0x5C, 0x57, 0x57));
+        var after = new LinearGradientBrush(Color.FromRgb(0xEE, 0x28, 0x32), Color.FromRgb(0xA5, 0x0D, 0x15), 0);
 
         for (int i = 0; i < _rows.Count; i++)
         {
@@ -417,8 +417,8 @@ public class CompareChart : FrameworkElement
             if (aw > 0) dc.DrawRoundedRectangle(after, null, new Rect(trackX, cy + 1, Math.Max(8, aw), 8), 4, 4);
 
             byte alpha = (byte)(255 * p);
-            var bt = Ink.Fmt(this, r.BeforeText + "  →  ", 12, new SolidColorBrush(Color.FromArgb(alpha, 0x64, 0x74, 0x8B)));
-            var at = Ink.Fmt(this, r.AfterText, 13, new SolidColorBrush(Color.FromArgb(alpha, 0xF1, 0xF5, 0xF9)), true);
+            var bt = Ink.Fmt(this, r.BeforeText + "  →  ", 12, new SolidColorBrush(Color.FromArgb(alpha, 0x7B, 0x74, 0x74)));
+            var at = Ink.Fmt(this, r.AfterText, 13, new SolidColorBrush(Color.FromArgb(alpha, 0xF5, 0xF5, 0xF5)), true);
             double x = W - at.Width;
             dc.DrawText(at, new Point(x, cy - at.Height / 2));
             dc.DrawText(bt, new Point(x - bt.WidthIncludingTrailingWhitespace, cy - bt.Height / 2));
