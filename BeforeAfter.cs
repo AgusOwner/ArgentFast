@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text.Json;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 /// <summary>Medición del sistema en un momento dado, para comparar antes y después de los cambios.</summary>
 public sealed class Snapshot

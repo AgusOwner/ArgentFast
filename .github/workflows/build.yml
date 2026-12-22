@@ -13,4 +13,4 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "9.0.x"
-      - run: dotnet build WinPulse.csproj -c Release
+      - run: dotnet build ArgentFast.csproj -c Release

@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 /// <summary>Programa abierto que se puede cerrar mientras juegas.</summary>
 public sealed class GameAppVM : Observable
@@ -88,10 +88,10 @@ public static class GameMode
         ("firefox", "Firefox", false, "se cerrarán sus pestañas"), ("brave", "Brave", false, "se cerrarán sus pestañas"), ("opera", "Opera", false, "se cerrarán sus pestañas"),
     };
 
-    // Nunca se cierran: el sistema, WinRaptor, lanzadores de juegos, chat de voz, drivers y herramientas de juego.
+    // Nunca se cierran: el sistema, ArgentFast, lanzadores de juegos, chat de voz, drivers y herramientas de juego.
     static readonly HashSet<string> NeverClose = new(StringComparer.OrdinalIgnoreCase)
     {
-        "explorer", "WinRaptor", "dwm", "csrss", "winlogon", "System", "Idle", "svchost", "lsass", "services", "smss", "wininit", "fontdrvhost",
+        "explorer", "ArgentFast", "dwm", "csrss", "winlogon", "System", "Idle", "svchost", "lsass", "services", "smss", "wininit", "fontdrvhost",
         "sihost", "ctfmon", "taskhostw", "RuntimeBroker", "SearchHost", "StartMenuExperienceHost", "ShellExperienceHost", "TextInputHost",
         "ApplicationFrameHost", "SystemSettings", "LockApp", "audiodg", "conhost", "powershell", "pwsh", "cmd", "WindowsTerminal", "OpenConsole",
         "steam", "steamwebhelper", "EpicGamesLauncher", "EpicWebHelper", "Battle.net", "Agent", "RiotClientServices", "RiotClientUx",

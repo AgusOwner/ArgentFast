@@ -1,7 +1,7 @@
-<Application x:Class="WinPulse.App"
+<Application x:Class="ArgentFast.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:WinPulse"
+             xmlns:local="clr-namespace:ArgentFast"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
         <!-- ===== Paleta ===== -->

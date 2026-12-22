@@ -6,7 +6,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 /// <summary>Un juego instalado, venga del lanzador que venga.</summary>
 public sealed class GameEntry

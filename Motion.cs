@@ -4,7 +4,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 /// <summary>Animaciones de la interfaz. Solo se animan al entrar, al pasar el ratón o al pulsar:
 /// nada se queda animándose en reposo, para no gastar CPU ni GPU.</summary>

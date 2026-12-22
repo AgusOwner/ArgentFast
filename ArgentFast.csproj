@@ -7,18 +7,18 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <AssemblyName>WinRaptor</AssemblyName>
-    <RootNamespace>WinPulse</RootNamespace>
+    <AssemblyName>ArgentFast</AssemblyName>
+    <RootNamespace>ArgentFast</RootNamespace>
     <Version>2.7.0</Version>
-    <Product>WinRaptor Optimizer</Product>
-    <AssemblyTitle>WinRaptor Optimizer</AssemblyTitle>
-    <Company>WinRaptor</Company>
-    <Description>WinRaptor Optimizer</Description>
-    <ApplicationIcon>WinRaptor.ico</ApplicationIcon>
+    <Product>ArgentFast Optimizer</Product>
+    <AssemblyTitle>ArgentFast Optimizer</AssemblyTitle>
+    <Company>ArgentFast</Company>
+    <Description>ArgentFast Optimizer</Description>
+    <ApplicationIcon>ArgentFast.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
-    <Resource Include="WinRaptor.ico" />
+    <Resource Include="ArgentFast.ico" />
     <Resource Include="logo.png" />
     <Resource Include="mark.png" />
     <Resource Include="mark-bold.png" />
@@ -29,7 +29,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="tweaks.json" LogicalName="WinPulse.tweaks.json" />
+    <EmbeddedResource Include="tweaks.json" LogicalName="ArgentFast.tweaks.json" />
   </ItemGroup>
 
 </Project>

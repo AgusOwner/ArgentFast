@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Media;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 /// <summary>Últimos resultados de diagnósticos y análisis, guardados para que los consejos sobrevivan a cerrar la app.</summary>
 public sealed class Insights
@@ -222,7 +222,7 @@ public static class Advisor
                     ActionText = "Ver drivers", Action = "nav:drivers" });
             if (ins.DriverUpdates > 0)
                 t.Add(new Tip { Id = "drv-updates", Level = Severity.Warn, Category = "drivers", Title = $"{ins.DriverUpdates} {(ins.DriverUpdates == 1 ? "driver nuevo disponible" : "drivers nuevos disponibles")}",
-                    Detail = "Son oficiales de Windows Update. WinRaptor ya descarta los que serían más antiguos que los tuyos.", Source = "Drivers · " + Ago(drAt),
+                    Detail = "Son oficiales de Windows Update. ArgentFast ya descarta los que serían más antiguos que los tuyos.", Source = "Drivers · " + Ago(drAt),
                     ActionText = "Instalar", Action = "nav:drivers" });
             if (ins.DriversOld > 0)
                 t.Add(new Tip { Id = "drv-old", Level = Severity.Info, Category = "drivers", Title = $"{ins.DriversOld} drivers importantes tienen más de 3 años",
@@ -237,7 +237,7 @@ public static class Advisor
                 Source = "Actualizar programas · " + Ago(upAt), ActionText = "Actualizar", Action = "nav:programas" });
         else if (ins.UpgradesAt is not { } u2 || (DateTime.Now - u2).TotalDays > 14)
             t.Add(new Tip { Id = "upgrades-check", Level = Severity.Info, Category = "programas", Title = "Comprueba si tus programas están al día",
-                Detail = "WinRaptor busca versiones nuevas de todo lo instalado con winget.", ActionText = "Ir a Actualizar programas", Action = "nav:programas" });
+                Detail = "ArgentFast busca versiones nuevas de todo lo instalado con winget.", ActionText = "Ir a Actualizar programas", Action = "nav:programas" });
 
         // --- Apps innecesarias ---
         if (ins.AppsAt is not null && ins.AppsRecommended > 0)

@@ -4,7 +4,7 @@ using System.Windows;
 using System.Windows.Media;
 using Microsoft.Win32;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 /// <summary>Un monitor conectado y lo que admite.</summary>
 public sealed class MonitorInfo

@@ -6,7 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Interop;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 // Sección «Problemas de pantalla» y controles del registro de actividad.
 public partial class MainWindow
@@ -204,7 +204,7 @@ public partial class MainWindow
             text.AppendLine().AppendLine("Vigilancia en vivo:");
             foreach (var ev in _liveRaw) text.AppendLine($"  {ev.At:dd/MM/yyyy HH:mm:ss}  {ev.KindName,-22} {ev.Title}{(ev.Detail.Length > 0 ? " — " + ev.Detail : "")}");
         }
-        SaveToDesktop($"WinRaptor-pantalla-{DateTime.Now:yyyyMMdd-HHmm}.txt", text.ToString());
+        SaveToDesktop($"ArgentFast-pantalla-{DateTime.Now:yyyyMMdd-HHmm}.txt", text.ToString());
     }
 
     async void VideoAction_Click(object sender, RoutedEventArgs e)
@@ -330,7 +330,7 @@ public partial class MainWindow
             text = await Task.Run(() =>
             {
                 var sb = new StringBuilder();
-                sb.AppendLine($"WinRaptor {typeof(MainWindow).Assembly.GetName().Version?.ToString(3)} · Informe para soporte · {DateTime.Now:dd/MM/yyyy HH:mm}");
+                sb.AppendLine($"ArgentFast {typeof(MainWindow).Assembly.GetName().Version?.ToString(3)} · Informe para soporte · {DateTime.Now:dd/MM/yyyy HH:mm}");
                 sb.AppendLine(new string('=', 64));
                 try
                 {
@@ -353,6 +353,6 @@ public partial class MainWindow
                 return sb.ToString();
             });
         });
-        if (text.Length > 0) SaveToDesktop($"WinRaptor-soporte-{DateTime.Now:yyyyMMdd-HHmm}.txt", text);
+        if (text.Length > 0) SaveToDesktop($"ArgentFast-soporte-{DateTime.Now:yyyyMMdd-HHmm}.txt", text);
     }
 }

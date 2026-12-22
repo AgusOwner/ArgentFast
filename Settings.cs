@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 /// <summary>Preferencias y estado pequeño de la app (perfil elegido, reinicio pendiente).</summary>
 public sealed class AppSettings

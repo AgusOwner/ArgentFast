@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Media;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 public enum AppAdvice { Recommended, Optional, IfUnused }
 
@@ -47,7 +47,7 @@ public static class Apps
 {
     const AppAdvice Rec = AppAdvice.Recommended, Opt = AppAdvice.Optional, Use = AppAdvice.IfUnused;
 
-    /// <summary>Únicas apps que WinRaptor deja quitar. Nada fuera de esta lista se puede desinstalar desde aquí.</summary>
+    /// <summary>Únicas apps que ArgentFast deja quitar. Nada fuera de esta lista se puede desinstalar desde aquí.</summary>
     public static readonly CatalogApp[] Catalog =
     {
         // Publicidad y apps de terceros que vienen de serie
@@ -186,7 +186,7 @@ public static class Apps
     public static (bool Ok, string Message) Remove(string package, bool deprovision)
     {
         if (!Catalog.Any(c => c.Package.Equals(package, StringComparison.OrdinalIgnoreCase)) || IsProtected(package))
-            throw new InvalidOperationException("WinRaptor no permite quitar esta app.");
+            throw new InvalidOperationException("ArgentFast no permite quitar esta app.");
         var safe = package.Replace("'", "");
         string script =
             $"$ok=$true; try {{ Get-AppxPackage -Name '{safe}' | Remove-AppxPackage -ErrorAction Stop }} catch {{ $ok=$false; 'ERR|' + $_.Exception.Message }};" +
