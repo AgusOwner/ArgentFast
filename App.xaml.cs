@@ -29,6 +29,7 @@ public partial class App : Application
             Shutdown();
             return;
         }
+        Shortcut.CreateOnce();
         MainWindow = null; // la ventana principal la crea StartupUri
         ShutdownMode = ShutdownMode.OnMainWindowClose;
     }
