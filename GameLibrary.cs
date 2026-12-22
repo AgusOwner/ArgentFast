@@ -39,7 +39,7 @@ public sealed class GameCardVM
     public string LastPlayedText => G.LastPlayed is { } d ? Ago(d) : G.Source;
     public Brush SourceBg => G.Source switch
     {
-        "Steam" => Palette.B("#CC1B2838"), "Epic Games" => Palette.B("#CC2A2A2A"), "Microsoft Store" => Palette.B("#CC0F3D2E"), _ => Palette.B("#CC2A2350")
+        "Steam" => Palette.B("#CC3C1717"), "Epic Games" => Palette.B("#CC2A2A2A"), "Microsoft Store" => Palette.B("#CC0F3D2E"), _ => Palette.B("#CC532020")
     };
     public Brush Placeholder
     {
@@ -49,8 +49,8 @@ public sealed class GameCardVM
             int h = Math.Abs(G.Title.GetHashCode()) % 6;
             var (a, b) = h switch
             {
-                0 => ("#4C1D95", "#0E7490"), 1 => ("#7C2D12", "#4C1D95"), 2 => ("#064E3B", "#1E3A8A"),
-                3 => ("#831843", "#312E81"), 4 => ("#1E3A8A", "#0F766E"), _ => ("#3F3F46", "#4338CA")
+                0 => ("#813131", "#732B2B"), 1 => ("#7C2D12", "#813131"), 2 => ("#064E3B", "#7A2E2E"),
+                3 => ("#831843", "#7F3030"), 4 => ("#7A2E2E", "#602525"), _ => ("#403B3B", "#A72C33")
             };
             return new LinearGradientBrush((Color)ColorConverter.ConvertFromString(a), (Color)ColorConverter.ConvertFromString(b), 60);
         }

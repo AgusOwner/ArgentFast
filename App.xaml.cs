@@ -21,5 +21,15 @@ public partial class App : Application
         // Tras una actualización queda el ejecutable anterior como .old: se borra en segundo plano.
         Task.Run(Updater.CleanupOld);
         base.OnStartup(e);
+
+        // Sin licencia válida no se abre la ventana principal. Mientras tanto, cerrar el diálogo no cierra la app.
+        ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        if (new LicenseWindow().ShowDialog() != true)
+        {
+            Shutdown();
+            return;
+        }
+        MainWindow = null; // la ventana principal la crea StartupUri
+        ShutdownMode = ShutdownMode.OnMainWindowClose;
     }
 }

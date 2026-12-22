@@ -24,8 +24,8 @@ static class Palette
         MediumBg = B("#33260B"), MediumFg = B("#FBBF24"),
         HighBg = B("#3A1518"), HighFg = B("#F87171"),
         OkBg = B("#0F2E24"), Ok = B("#34D399"),
-        NativeBg = B("#0C2733"), Native = B("#67E8F9"),
-        IdleBg = B("#1A1F2A"), Idle = B("#64748B");
+        NativeBg = B("#1E1C1C"), Native = B("#EE323C"),
+        IdleBg = B("#211E1E"), Idle = B("#7B7474");
 }
 
 public sealed class NavEntry
@@ -154,7 +154,7 @@ public sealed class MetricVM
     public string Value => M.Value;
     public Brush ValueBrush => M.Level switch
     {
-        Severity.Ok => Palette.BasicFg, Severity.Warn => Palette.MediumFg, Severity.Bad => Palette.HighFg, _ => Palette.B("#F1F5F9")
+        Severity.Ok => Palette.BasicFg, Severity.Warn => Palette.MediumFg, Severity.Bad => Palette.HighFg, _ => Palette.B("#F5F5F5")
     };
     public Brush DotBrush => M.Level switch
     {
@@ -175,14 +175,14 @@ public sealed class DnsRowVM
     public GridLength BarStar => new(_frac, GridUnitType.Star);
     public GridLength RestStar => new(1 - _frac + 1e-6, GridUnitType.Star);
     static readonly Brush BestBar = new LinearGradientBrush(Color.FromRgb(0x10, 0xB9, 0x81), Color.FromRgb(0x34, 0xD3, 0x99), 0);
-    static readonly Brush NormalBar = new LinearGradientBrush(Color.FromRgb(0x8B, 0x5C, 0xF6), Color.FromRgb(0x06, 0xB6, 0xD4), 0);
+    static readonly Brush NormalBar = new LinearGradientBrush(Color.FromRgb(0xEE, 0x28, 0x32), Color.FromRgb(0xA5, 0x0D, 0x15), 0);
     public Brush BarBrush => R.Median == double.MaxValue ? Palette.HighFg : IsBest ? BestBar : NormalBar;
     public string Name => R.Provider.Name;
     public string Ips => R.Provider.Secondary.Length > 0 ? $"{R.Provider.Primary} · {R.Provider.Secondary}" : R.Provider.Primary;
     public string Note => R.Provider.Note;
     public string MedianText => R.Median < double.MaxValue ? $"{R.Median:0} ms" : "sin respuesta";
     public string Reliability => R.Failed == 0 ? "sin fallos" : $"{R.Failed} de {R.Total} fallos";
-    public Brush MedianBrush => R.Median == double.MaxValue ? Palette.HighFg : IsBest ? Palette.BasicFg : Palette.B("#F1F5F9");
+    public Brush MedianBrush => R.Median == double.MaxValue ? Palette.HighFg : IsBest ? Palette.BasicFg : Palette.B("#F5F5F5");
     public Visibility BestVisibility => IsBest ? Visibility.Visible : Visibility.Collapsed;
     public Visibility CurrentVisibility => R.IsCurrent ? Visibility.Visible : Visibility.Collapsed;
     public Visibility UseVisibility => R.IsCurrent || R.Median == double.MaxValue || !DnsBench.Providers.Contains(R.Provider) ? Visibility.Collapsed : Visibility.Visible;

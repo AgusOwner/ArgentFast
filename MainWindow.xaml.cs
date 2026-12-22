@@ -156,7 +156,8 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            Log.Write("Actualizaciones: " + ex.Message);
+            // Sin el mensaje original: incluye la dirección del servidor de descargas.
+            Log.Write("Actualizaciones: no se pudo comprobar (" + ex.GetType().Name + ").");
             if (manual) ShowToast("No se pudo comprobar si hay actualizaciones. Revisa tu conexión.");
         }
     }
@@ -171,10 +172,7 @@ public partial class MainWindow : Window
             ShowToast("Termina el modo juego antes de actualizar, para que tu PC quede como estaba.");
             return;
         }
-        var notes = r.Notes.Trim();
-        if (notes.Length > 900) notes = notes[..900] + "…";
         var msg = $"Hay una versión nueva de ArgentFast: v{r.Version.ToString(3)} (tienes v{Updater.Current.ToString(3)}).\n\n" +
-                  (notes.Length > 0 ? "Novedades:\n" + notes + "\n\n" : "") +
                   "Se descargará e instalará ahora y ArgentFast se volverá a abrir.\n" +
                   "Tus ajustes aplicados, historial, perfiles y preferencias se conservan.\n\n¿Actualizar?";
         if (MessageBox.Show(this, msg, "Actualizar ArgentFast", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
@@ -189,9 +187,9 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            Log.Write("Error al actualizar: " + ex.Message);
+            Log.Write("Error al actualizar (" + ex.GetType().Name + ").");
             UpdateChipText.Text = $"Actualizar a v{r.Version.ToString(3)}";
-            MessageBox.Show(this, "No se pudo actualizar:\n" + ex.Message + "\n\nTu versión actual sigue intacta.", "ArgentFast",
+            MessageBox.Show(this, "No se pudo actualizar. Revisa tu conexión e inténtalo de nuevo.\n\nTu versión actual sigue intacta.", "ArgentFast",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         finally
@@ -290,11 +288,7 @@ public partial class MainWindow : Window
         SplashGlow.BeginAnimation(OpacityProperty, glow);
     }
 
-    void Discord_Click(object sender, RoutedEventArgs e)
-    {
-        try { Process.Start(new ProcessStartInfo("https://discord.gg/gsMxTZYufp") { UseShellExecute = true }); }
-        catch (Exception ex) { Log.Write("Discord: " + ex.Message); }
-    }
+    void Discord_Click(object sender, RoutedEventArgs e) => Links.OpenDiscord();
 
     void SplashStep(string text, double frac)
     {
@@ -765,8 +759,8 @@ public partial class MainWindow : Window
             "high" => (Palette.HighFg, Palette.HighBg, "#6E2A2E"),
             "medium" => (Palette.MediumFg, Palette.MediumBg, "#6B5216"),
             "basic" => (Palette.BasicFg, Palette.BasicBg, "#1F5C45"),
-            "custom" => (Palette.B("#C4B5FD"), Palette.B("#241F3D"), "#3A3170"),
-            _ => (Palette.Idle, Palette.IdleBg, "#2E3546")
+            "custom" => (Palette.B("#F9B9BC"), Palette.B("#2C2929"), "#752C2C"),
+            _ => (Palette.Idle, Palette.IdleBg, "#373333")
         };
         ProfileText.Text = name;
         ProfileText.Foreground = fg;
@@ -1062,8 +1056,8 @@ public partial class MainWindow : Window
     {
         if (on && !_cometsBuilt)
         {
-            BuildComet(CometOuter, 88, 3.5, 250, Color.FromRgb(0x8B, 0x5C, 0xF6), Color.FromRgb(0x22, 0xD3, 0xEE));
-            BuildComet(CometInner, 66, 2.5, 160, Color.FromRgb(0x22, 0xD3, 0xEE), Color.FromRgb(0xA7, 0x8B, 0xFA), 20);
+            BuildComet(CometOuter, 88, 3.5, 250, Color.FromRgb(0xEE, 0x28, 0x32), Color.FromRgb(0xCE, 0x11, 0x1A));
+            BuildComet(CometInner, 66, 2.5, 160, Color.FromRgb(0xCE, 0x11, 0x1A), Color.FromRgb(0xF6, 0x8F, 0x94), 20);
             _cometsBuilt = true;
         }
         var forever = RepeatBehavior.Forever;
@@ -1455,16 +1449,16 @@ public partial class MainWindow : Window
     {
         var tools = new (string Glyph, string Color, string Title, string Desc, string Button, Func<string> Action, bool Confirm)[]
         {
-            ("\uE74D", "#A78BFA", "Limpiar temporales", "Borra los temporales de tu usuario y de Windows con más de 24 horas.", "Limpiar", SystemTools.CleanTemp, false),
+            ("\uE74D", "#F68F94", "Limpiar temporales", "Borra los temporales de tu usuario y de Windows con más de 24 horas.", "Limpiar", SystemTools.CleanTemp, false),
             ("\uE74D", "#F87171", "Vaciar la papelera", "Elimina definitivamente lo que hay en la papelera de reciclaje.", "Vaciar", SystemTools.EmptyRecycleBin, true),
             ("\uE777", "#34D399", "Punto de restauración", "Guarda el estado actual para volver a él desde Restaurar sistema.", "Crear", SystemTools.CreateRestorePoint, false),
-            ("\uE774", "#67E8F9", "Vaciar caché DNS", "Soluciona webs que no cargan tras un cambio de DNS.", "Vaciar", SystemTools.FlushDns, false),
-            ("\uE701", "#67E8F9", "Restablecer la red", "Reinicia Winsock y TCP/IP si la conexión falla sin motivo. Requiere reiniciar.", "Restablecer", SystemTools.ResetNetwork, true),
-            ("\uE72C", "#A78BFA", "Reiniciar Explorador", "Aplica los cambios visuales sin cerrar sesión.", "Reiniciar", SystemTools.RestartExplorer, false),
+            ("\uE774", "#EE323C", "Vaciar caché DNS", "Soluciona webs que no cargan tras un cambio de DNS.", "Vaciar", SystemTools.FlushDns, false),
+            ("\uE701", "#EE323C", "Restablecer la red", "Reinicia Winsock y TCP/IP si la conexión falla sin motivo. Requiere reiniciar.", "Restablecer", SystemTools.ResetNetwork, true),
+            ("\uE72C", "#F68F94", "Reiniciar Explorador", "Aplica los cambios visuales sin cerrar sesión.", "Reiniciar", SystemTools.RestartExplorer, false),
             ("\uE90F", "#FBBF24", "Reparar sistema (SFC)", "Comprueba y repara archivos de Windows dañados. Tarda de 5 a 20 minutos.", "Ejecutar", SystemTools.RunSfc, true),
             ("\uE90F", "#FBBF24", "Reparar imagen (DISM)", "Repara el almacén de componentes. Úsalo si SFC no pudo reparar algo.", "Ejecutar", SystemTools.RunDism, true),
             ("\uEDA2", "#34D399", "Optimizar unidades", "TRIM en SSD y desfragmentación en discos duros.", "Optimizar", SystemTools.OptimizeDrives, false),
-            ("\uE896", "#A78BFA", "Actualizar programas", "Actualiza con winget todos los programas que tengan versión nueva.", "Actualizar", SystemTools.WingetUpgradeAll, true),
+            ("\uE896", "#F68F94", "Actualizar programas", "Actualiza con winget todos los programas que tengan versión nueva.", "Actualizar", SystemTools.WingetUpgradeAll, true),
         };
 
         foreach (var t in tools)
@@ -1512,7 +1506,7 @@ public partial class MainWindow : Window
         {
             var btn = new Button { Padding = new Thickness(14, 14, 14, 14), Margin = new Thickness(0, 0, 10, 10), HorizontalContentAlignment = HorizontalAlignment.Left, ToolTip = s.Desc };
             var sp = new StackPanel { HorizontalAlignment = HorizontalAlignment.Left };
-            sp.Children.Add(new TextBlock { Text = s.Glyph, FontFamily = (FontFamily)FindResource("Icons"), FontSize = 18, Foreground = Palette.B("#A78BFA"), HorizontalAlignment = HorizontalAlignment.Left });
+            sp.Children.Add(new TextBlock { Text = s.Glyph, FontFamily = (FontFamily)FindResource("Icons"), FontSize = 18, Foreground = Palette.B("#F68F94"), HorizontalAlignment = HorizontalAlignment.Left });
             sp.Children.Add(new TextBlock { Text = s.Title, Margin = new Thickness(0, 10, 0, 0), TextWrapping = TextWrapping.Wrap });
             btn.Content = sp;
             btn.Click += (_, _) =>
@@ -1819,9 +1813,9 @@ public partial class MainWindow : Window
             var b = new Button
             {
                 Content = sp, Padding = new Thickness(14, 6, 14, 6), Margin = new Thickness(0, 0, 8, 0), FontSize = 12, Tag = name,
-                Background = on ? (Brush)FindResource("AccentSoft") : Palette.B("#141821"),
+                Background = on ? (Brush)FindResource("AccentSoft") : Palette.B("#191717"),
                 BorderBrush = on ? (Brush)FindResource("Accent") : (Brush)FindResource("Line"),
-                Foreground = on ? Palette.B("#E9E3FF") : (Brush)FindResource("Sub")
+                Foreground = on ? Palette.B("#FDE5E6") : (Brush)FindResource("Sub")
             };
             b.Click += (s, _) => { _libFilter = (string)((Button)s!).Tag; BuildFilterBar(); ApplyLibraryFilter(); };
             GameFilterBar.Children.Add(b);
@@ -1855,7 +1849,7 @@ public partial class MainWindow : Window
             FeatLogo.Visibility = Visibility.Collapsed;
             FeatMeta.Text = "Aparecen solos los de Steam, Epic y la Microsoft Store.";
             FeatPlay.Visibility = FeatOpen.Visibility = Visibility.Collapsed;
-            FeatBg.Background = new LinearGradientBrush(Color.FromRgb(0x25, 0x1B, 0x4D), Color.FromRgb(0x0A, 0x2E, 0x3A), 45);
+            FeatBg.Background = new LinearGradientBrush(Color.FromRgb(0x4B, 0x1D, 0x1D), Color.FromRgb(0x21, 0x1E, 0x1E), 45);
             return;
         }
         if (c == _featured && animate) return;
@@ -2091,7 +2085,7 @@ public partial class MainWindow : Window
         GameStats.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
         GameChip.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
         GameHero.BorderBrush = Palette.B(on ? "#8034D399" : "#33FFFFFF");
-        GameHero.Background = Palette.B(on ? "#D90C2A21" : "#B30E1220");
+        GameHero.Background = Palette.B(on ? "#D90C2A21" : "#B3161414");
         if (on && _game is { } s)
         {
             GameState.Text = "MODO JUEGO ACTIVO";
@@ -2106,7 +2100,7 @@ public partial class MainWindow : Window
         else
         {
             GameState.Text = "MODO JUEGO";
-            GameState.Foreground = Palette.B("#A5B4FC");
+            GameState.Foreground = Palette.B("#F8A9AD");
             GameTitle.Text = "Listo para activar";
             GameSub.Text = "Cierra lo que sobra, pausa tareas de fondo y pone tu PC al máximo. Al terminar, todo vuelve a como estaba.";
         }
@@ -2620,9 +2614,9 @@ public partial class MainWindow : Window
 
     static readonly Dictionary<string, (string Kind, string Name, string Desc, string Glyph, string Color)[]> SectionAnalyses = new()
     {
-        ["red"] = new[] { ("ping", "Latencia de red", "Ping, jitter, pérdida y bufferbloat", "\uE701", "#67E8F9"), ("dns", "DNS más rápido", "Compara 7 DNS y aplica el mejor", "\uE774", "#34D399") },
+        ["red"] = new[] { ("ping", "Latencia de red", "Ping, jitter, pérdida y bufferbloat", "\uE701", "#EE323C"), ("dns", "DNS más rápido", "Compara 7 DNS y aplica el mejor", "\uE774", "#34D399") },
         ["rendimiento"] = new[] { ("stutter", "Microtirones", "Latencia del sistema y de los drivers", "\uE9D9", "#FBBF24"), ("slow", "¿Por qué va lento?", "Cuellos de botella y qué los causa", "\uEC4A", "#F87171") },
-        ["graficos"] = new[] { ("display", "Pantalla y gráficos", "Hz, resolución, monitores y GPU", "\uE7F4", "#A78BFA") },
+        ["graficos"] = new[] { ("display", "Pantalla y gráficos", "Hz, resolución, monitores y GPU", "\uE7F4", "#F68F94") },
     };
 
     static string SectionOfAnalysis(string kind) => kind switch { "ping" or "dns" => "red", "display" => "graficos", _ => "rendimiento" };
@@ -2648,7 +2642,7 @@ public partial class MainWindow : Window
     /// <summary>Mezcla el color con el fondo de las tarjetas (0 = fondo, 1 = color puro), sin transparencias.</summary>
     static Color Mix(Color c, double k)
     {
-        Color b = Color.FromRgb(0x13, 0x17, 0x21);
+        Color b = Color.FromRgb(0x19, 0x17, 0x17);
         return Color.FromRgb((byte)(b.R + (c.R - b.R) * k), (byte)(b.G + (c.G - b.G) * k), (byte)(b.B + (c.B - b.B) * k));
     }
 
@@ -2844,7 +2838,7 @@ public partial class MainWindow : Window
         {
             bool on = (string)b.Tag == kind;
             b.BorderBrush = on ? (Brush)FindResource("Accent") : (Brush)FindResource("LineStrong");
-            b.Background = on ? new LinearGradientBrush(Color.FromRgb(0x24, 0x1C, 0x48), Color.FromRgb(0x12, 0x1B, 0x2A), 45) : Palette.B("#1A1F2A");
+            b.Background = on ? new LinearGradientBrush(Color.FromRgb(0x48, 0x1C, 0x1C), Color.FromRgb(0x1D, 0x1A, 0x1A), 45) : Palette.B("#211E1E");
         }
 
         AnalysisReport? rep = null;
@@ -2882,12 +2876,12 @@ public partial class MainWindow : Window
             Severity.Ok => (Palette.BasicFg, Palette.BasicBg, "", "#1F5C45"),
             Severity.Warn => (Palette.MediumFg, Palette.MediumBg, "", "#6B5216"),
             Severity.Bad => (Palette.HighFg, Palette.HighBg, "", "#6E2A2E"),
-            _ => (Palette.Native, Palette.NativeBg, "", "#1E4A5A")
+            _ => (Palette.Native, Palette.NativeBg, "", "#572121")
         };
         VerdictIcon.Text = glyph;
         VerdictIcon.Foreground = fg;
         VerdictIconBox.Background = bg;
-        VerdictCard.Background = new LinearGradientBrush(((SolidColorBrush)bg).Color, (Color)ColorConverter.ConvertFromString("#141821"), 0);
+        VerdictCard.Background = new LinearGradientBrush(((SolidColorBrush)bg).Color, (Color)ColorConverter.ConvertFromString("#191717"), 0);
         VerdictCard.BorderBrush = Palette.B(border);
         VerdictTitle.Text = rep.Title;
         VerdictText.Text = rep.Verdict;
