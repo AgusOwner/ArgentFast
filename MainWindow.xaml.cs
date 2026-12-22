@@ -153,6 +153,7 @@ public partial class MainWindow : Window
             UpdateChip.Visibility = Visibility.Visible;
             Log.Write($"Hay una versión nueva: {_update.Tag}.");
             if (manual) UpdateChip_Click(UpdateChip, null!);
+            else await AutoUpdateAsync(_update);
         }
         catch (Exception ex)
         {
@@ -160,6 +161,28 @@ public partial class MainWindow : Window
             Log.Write("Actualizaciones: no se pudo comprobar (" + ex.GetType().Name + ").");
             if (manual) ShowToast("No se pudo comprobar si hay actualizaciones. Revisa tu conexión.");
         }
+    }
+
+    /// <summary>Instala sola la versión nueva al abrir. No lo hace si ya hay un trabajo en marcha,
+    /// con el modo juego activo o recién actualizada (para no entrar en bucle).</summary>
+    async Task AutoUpdateAsync(Updater.Release r)
+    {
+        if (_updating || _busyGen != 0 || _game?.Active == true || Environment.GetCommandLineArgs().Contains("--updated")) return;
+        _updating = true;
+        await RunBusy($"Actualizando a v{r.Version.ToString(3)}…", async progress =>
+        {
+            try
+            {
+                await Updater.InstallAsync(r, new Progress<double>(p => progress($"Descargando… {p:P0}")));
+                Application.Current.Shutdown();
+            }
+            catch (Exception ex)
+            {
+                Log.Write("Error al actualizar (" + ex.GetType().Name + ").");
+                ShowToast("No se pudo actualizar. Sigues con tu versión actual.");
+            }
+        });
+        _updating = false;
     }
 
     async void VersionText_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => await CheckForUpdatesAsync(manual: true);
