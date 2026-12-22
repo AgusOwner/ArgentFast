@@ -28,28 +28,54 @@ public static class License
     static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(10), MaxResponseContentBufferSize = 64 * 1024 };
 
     /// <summary>El resultado de una comprobación. Offline: no se llegó al servidor.</summary>
-    public sealed record Result(bool Ok, bool Offline, string Message);
+    public sealed record Result(bool Ok, bool Offline, string Message)
+    {
+        /// <summary>El panel de Fast ya pide otra versión: esta queda sin servicio.</summary>
+        public bool Outdated { get; init; }
+    }
 
     static readonly Result Valid = new(true, false, "");
-    static Result Refused(string message) => new(false, false, Translate(message));
+    static Result Refused(string message) => new(false, false, Translate(message))
+    {
+        Outdated = message.StartsWith("Update required", StringComparison.Ordinal),
+    };
 
-    static string KeyPath => Path.Combine(
+    const string StoreKey = @"Software\Argent\ArgentFast";
+    const string StoreValue = "Activation";
+
+    /// <summary>Donde se guardaba antes, sin cifrar. Se traslada y se borra.</summary>
+    static string OldPath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ArgentFast", "license.key");
 
+    /// <summary>La licencia va cifrada con DPAPI: solo la lee este usuario en este equipo.</summary>
     public static string SavedKey()
     {
-        try { return File.Exists(KeyPath) ? File.ReadAllText(KeyPath).Trim() : ""; }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return ""; }
+        try
+        {
+            using var store = Registry.CurrentUser.OpenSubKey(StoreKey);
+            if (store?.GetValue(StoreValue) is byte[] sealedKey)
+                return Encoding.UTF8.GetString(ProtectedData.Unprotect(sealedKey, null, DataProtectionScope.CurrentUser));
+            if (!File.Exists(OldPath)) return "";
+            var old = File.ReadAllText(OldPath).Trim();
+            if (old.Length > 0) Remember(old);
+            return old;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException) { return ""; }
     }
 
     public static void Remember(string key)
     {
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(KeyPath)!);
-            File.WriteAllText(KeyPath, key);
+            using var store = Registry.CurrentUser.CreateSubKey(StoreKey);
+            var sealedKey = ProtectedData.Protect(Encoding.UTF8.GetBytes(key), null, DataProtectionScope.CurrentUser);
+            store.SetValue(StoreValue, sealedKey, RegistryValueKind.Binary);
+            if (File.Exists(OldPath)) File.Delete(OldPath);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Log.Write("Licencia no guardada (" + ex.GetType().Name + ")."); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException)
+        {
+            Log.Write("Licencia no guardada (" + ex.GetType().Name + ").");
+        }
     }
 
     /// <summary>Abre una sesión, presenta la licencia y cierra la sesión.</summary>
@@ -141,6 +167,8 @@ public static class License
         "Subscription paused" => "Tu licencia está en pausa.",
         "Blacklisted" => "Este equipo está bloqueado.",
         "Application is disabled" => "ArgentFast está desactivado por ahora.",
+        _ when message.StartsWith("Update required", StringComparison.Ordinal) =>
+            "Esta versión ya no es válida. Necesitas la versión nueva.",
         _ => message,
     };
 
