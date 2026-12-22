@@ -73,7 +73,9 @@
                 <DockPanel Margin="14,14,14,14">
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="6,6,0,10">
                         <Image Source="pack://application:,,,/mark-bold.png" Width="50" Height="50" Margin="-4,0,0,0"
-                               RenderOptions.BitmapScalingMode="HighQuality"/>
+                               RenderOptions.BitmapScalingMode="HighQuality"
+                               Cursor="Hand" ToolTip="Pulsa para cambiar el icono de la barra de tareas"
+                               WindowChrome.IsHitTestVisibleInChrome="True" MouseLeftButtonUp="Logo_Click"/>
                         <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
                             <TextBlock Text="ArgentFast" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="Bold"/>
                             <TextBlock Text="OPTIMIZER" FontSize="10" FontWeight="Bold" Foreground="{StaticResource Muted}"/>
