@@ -14,6 +14,8 @@ public sealed class LicenseWindow : Window
     readonly TextBlock _status = new() { TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, MinHeight = 40 };
     readonly TextBox _key = new() { FontSize = 14, Padding = new Thickness(8, 6, 8, 6), MaxLength = 120 };
     readonly Button _activate = new() { Content = "Activar", IsDefault = true, MinWidth = 110 };
+    /// <summary>Versión nueva publicada: mientras exista, esta copia solo sirve para actualizarse.</summary>
+    Updater.Release? _newer;
 
     public LicenseWindow()
     {
@@ -33,7 +35,7 @@ public sealed class LicenseWindow : Window
         var discord = new Button { Content = "Discord", Style = (Style)FindResource("Link"), HorizontalAlignment = HorizontalAlignment.Center };
         discord.Click += (_, _) => Links.OpenDiscord();
         _activate.Style = (Style)FindResource("Primary");
-        _activate.Click += async (_, _) => await ActivateAsync();
+        _activate.Click += async (_, _) => { if (_newer is null) await ActivateAsync(); else await InstallNewerAsync(); };
 
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 16, 0, 12) };
         buttons.Children.Add(_activate);
@@ -51,9 +53,48 @@ public sealed class LicenseWindow : Window
         _key.Text = License.SavedKey();
         Loaded += async (_, _) =>
         {
+            if (await RequireLatestAsync()) return;
             _key.Focus();
             if (_key.Text.Length > 0) await ActivateAsync(Attempts);
         };
+    }
+
+    /// <summary>Solo se puede usar la última versión publicada. Si no hay respuesta, se deja pasar
+    /// para no bloquear a todos por una caída.</summary>
+    async Task<bool> RequireLatestAsync()
+    {
+        var hint = _status.Text;
+        _activate.IsEnabled = _key.IsEnabled = false;
+        _status.Text = "Buscando actualizaciones…";
+        try { _newer = await Updater.CheckAsync(); }
+        catch (Exception ex) { Log.Write("No se pudo buscar actualizaciones (" + ex.GetType().Name + ")."); }
+        _activate.IsEnabled = true;
+        if (_newer is null)
+        {
+            _key.IsEnabled = true;
+            _status.Text = hint;
+            return false;
+        }
+        _key.Visibility = Visibility.Collapsed;
+        _activate.Content = "Actualizar";
+        _status.Text = $"Hay una versión nueva ({_newer.Version}) y esta ya no se puede usar. Pulsa «Actualizar».";
+        return true;
+    }
+
+    async Task InstallNewerAsync()
+    {
+        _activate.IsEnabled = false;
+        try
+        {
+            await Updater.InstallAsync(_newer!, new Progress<double>(p => _status.Text = $"Descargando la versión nueva… {p:P0}"));
+            DialogResult = false; // cierra esta copia; la nueva ya se abrió
+        }
+        catch (Exception ex)
+        {
+            Log.Write("Error al actualizar (" + ex.GetType().Name + ").");
+            _status.Text = "No se pudo actualizar. Revisa tu conexión y vuelve a intentarlo.";
+            _activate.IsEnabled = true;
+        }
     }
 
     async Task ActivateAsync(int attempts = 1)
