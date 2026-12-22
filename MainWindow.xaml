@@ -126,6 +126,8 @@
                         </Border>
                         <Button Style="{StaticResource Link}" Content="Discord" HorizontalAlignment="Center" Margin="0,8,0,0"
                                 ToolTip="Únete a nuestro Discord" Click="Discord_Click"/>
+                        <Button Style="{StaticResource Link}" Content="Cerrar sesión" HorizontalAlignment="Center" Margin="0,6,0,0"
+                                ToolTip="Quitar la licencia de este equipo" Click="Logout_Click"/>
                         <TextBlock x:Name="VersionText" Foreground="#5C5757" FontSize="10.5" HorizontalAlignment="Center" Margin="0,8,0,0"
                                    Cursor="Hand" ToolTip="Pulsa para buscar actualizaciones" MouseLeftButtonUp="VersionText_Click"/>
                         <Border x:Name="UpdateChip" Visibility="Collapsed" Background="#532020" CornerRadius="7" Padding="10,5" Margin="0,8,0,0"

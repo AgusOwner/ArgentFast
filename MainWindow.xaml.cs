@@ -313,6 +313,26 @@ public partial class MainWindow : Window
 
     void Discord_Click(object sender, RoutedEventArgs e) => Links.OpenDiscord();
 
+    /// <summary>Olvida la licencia y vuelve a abrir en la pantalla de activación.</summary>
+    void Logout_Click(object sender, RoutedEventArgs e)
+    {
+        if (_updating || _busyGen != 0 && BusyOverlay.Visibility == Visibility.Visible || _game?.Active == true)
+        {
+            MessageBox.Show(this, "Espera a que termine la tarea actual o desactiva el modo juego.", "Cerrar sesión",
+                MessageBoxButton.OK, MessageBoxImage.Information);
+            return;
+        }
+        if (MessageBox.Show(this, "Para volver a entrar tendrás que escribir tu licencia. ¿Cerrar sesión?", "Cerrar sesión",
+                MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (!License.Forget())
+        {
+            MessageBox.Show(this, "No se pudo cerrar la sesión.", "ArgentFast", MessageBoxButton.OK, MessageBoxImage.Error);
+            return;
+        }
+        System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Environment.ProcessPath!) { UseShellExecute = true });
+        Application.Current.Shutdown();
+    }
+
     void SplashStep(string text, double frac)
     {
         SplashStatus.Text = text;

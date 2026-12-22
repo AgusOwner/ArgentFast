@@ -63,6 +63,23 @@ public static class License
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException) { return ""; }
     }
 
+    /// <summary>Cerrar sesión: este equipo deja de recordar la licencia.</summary>
+    public static bool Forget()
+    {
+        try
+        {
+            using (var store = Registry.CurrentUser.OpenSubKey(StoreKey, writable: true))
+                store?.DeleteValue(StoreValue, throwOnMissingValue: false);
+            if (File.Exists(OldPath)) File.Delete(OldPath);
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            Log.Write("No se pudo cerrar la sesión (" + ex.GetType().Name + ").");
+            return false;
+        }
+    }
+
     public static void Remember(string key)
     {
         try
