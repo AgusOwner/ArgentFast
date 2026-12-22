@@ -78,7 +78,27 @@ public sealed class LicenseWindow : Window
             return;
         }
         _status.Text = result.Message;
+        if (result.Outdated && await UpdateAsync()) return;
         _activate.IsEnabled = _key.IsEnabled = true;
         _key.Focus();
+    }
+
+    /// <summary>Una versión retirada no llega a la ventana principal: se actualiza desde aquí.</summary>
+    async Task<bool> UpdateAsync()
+    {
+        if (Environment.GetCommandLineArgs().Contains("--updated")) return false; // sin bucles
+        try
+        {
+            if (await Updater.CheckAsync() is not { } release) return false;
+            await Updater.InstallAsync(release, new Progress<double>(p => _status.Text = $"Descargando la versión nueva… {p:P0}"));
+            DialogResult = false; // cierra esta copia; la nueva ya se abrió
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Log.Write("Error al actualizar (" + ex.GetType().Name + ").");
+            _status.Text = "Esta versión ya no es válida. Pide la versión nueva en nuestro Discord.";
+            return false;
+        }
     }
 }

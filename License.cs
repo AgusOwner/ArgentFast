@@ -28,10 +28,17 @@ public static class License
     static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(10), MaxResponseContentBufferSize = 64 * 1024 };
 
     /// <summary>El resultado de una comprobación. Offline: no se llegó al servidor.</summary>
-    public sealed record Result(bool Ok, bool Offline, string Message);
+    public sealed record Result(bool Ok, bool Offline, string Message)
+    {
+        /// <summary>El panel de Fast ya pide otra versión: esta queda sin servicio.</summary>
+        public bool Outdated { get; init; }
+    }
 
     static readonly Result Valid = new(true, false, "");
-    static Result Refused(string message) => new(false, false, Translate(message));
+    static Result Refused(string message) => new(false, false, Translate(message))
+    {
+        Outdated = message.StartsWith("Update required", StringComparison.Ordinal),
+    };
 
     static string KeyPath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ArgentFast", "license.key");
@@ -141,6 +148,8 @@ public static class License
         "Subscription paused" => "Tu licencia está en pausa.",
         "Blacklisted" => "Este equipo está bloqueado.",
         "Application is disabled" => "ArgentFast está desactivado por ahora.",
+        _ when message.StartsWith("Update required", StringComparison.Ordinal) =>
+            "Esta versión ya no es válida. Necesitas la versión nueva.",
         _ => message,
     };
 
