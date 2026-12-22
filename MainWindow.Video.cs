@@ -313,12 +313,6 @@ public partial class MainWindow
         catch (Exception ex) { ShowToast("No se pudo copiar: " + ex.Message); }
     }
 
-    void LogFolder_Click(object sender, RoutedEventArgs e)
-    {
-        try { Process.Start(new ProcessStartInfo("explorer.exe", $"\"{TweakEngine.DataDir}\"") { UseShellExecute = true }); }
-        catch (Exception ex) { ShowToast("No se pudo abrir la carpeta: " + ex.Message); }
-    }
-
     async void SupportReport_Click(object sender, RoutedEventArgs e)
     {
         string text = "";
