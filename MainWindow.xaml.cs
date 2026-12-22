@@ -1765,11 +1765,6 @@ public partial class MainWindow : Window
         NoteReboot(okList);
     }
 
-    void OpenLog_Click(object sender, RoutedEventArgs e)
-    {
-        if (File.Exists(Log.FilePath)) Process.Start(new ProcessStartInfo(Log.FilePath) { UseShellExecute = true });
-    }
-
     // ---------- Biblioteca de juegos ----------
 
     bool _libLoaded;

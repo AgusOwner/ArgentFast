@@ -49,7 +49,7 @@ public static class License
             Directory.CreateDirectory(Path.GetDirectoryName(KeyPath)!);
             File.WriteAllText(KeyPath, key);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Log.Write("Licencia no guardada: " + ex.Message); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Log.Write("Licencia no guardada (" + ex.GetType().Name + ")."); }
     }
 
     /// <summary>Abre una sesión, presenta la licencia y cierra la sesión.</summary>

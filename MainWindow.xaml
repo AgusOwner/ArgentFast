@@ -2007,18 +2007,6 @@
                                 <TextBlock Text="Copiar"/>
                             </StackPanel>
                         </Button>
-                        <Button Click="OpenLog_Click" Padding="12,6" Margin="0,0,6,6">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE8E5;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Abrir archivo"/>
-                            </StackPanel>
-                        </Button>
-                        <Button Click="LogFolder_Click" Padding="12,6" Margin="0,0,6,6">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE838;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <TextBlock Text="Abrir carpeta"/>
-                            </StackPanel>
-                        </Button>
                         <Button Click="SupportReport_Click" Style="{StaticResource Primary}" Padding="12,6" Margin="0,0,6,6"
                                 ToolTip="Guarda en el Escritorio un archivo con tu equipo, diagnósticos y registro para pedir ayuda.">
                             <StackPanel Orientation="Horizontal">
