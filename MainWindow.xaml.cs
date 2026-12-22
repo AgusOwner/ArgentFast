@@ -53,7 +53,6 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        TaskbarIcon.Apply(this);
         FitToScreen();
         FeatHero.SizeChanged += (_, _) => FeatClip.Rect = new Rect(0, 0, FeatHero.ActualWidth, FeatHero.ActualHeight);
         // Si el modo juego está activo al cerrar ArgentFast, se restaura todo antes de salir.
@@ -311,8 +310,6 @@ public partial class MainWindow : Window
         { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut } };
         SplashGlow.BeginAnimation(OpacityProperty, glow);
     }
-
-    void Logo_Click(object sender, System.Windows.Input.MouseButtonEventArgs e) => TaskbarIcon.ShowMenu(this, (FrameworkElement)sender);
 
     void Discord_Click(object sender, RoutedEventArgs e) => Links.OpenDiscord();
 
