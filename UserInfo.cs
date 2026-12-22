@@ -3,7 +3,7 @@ using System.Security.Principal;
 using System.Text;
 using Microsoft.Win32;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 /// <summary>Nombre y foto de la cuenta de Windows con la que se ha iniciado sesión.</summary>
 public static class UserInfo

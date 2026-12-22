@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using Microsoft.Win32;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 /// <summary>Acciones puntuales de mantenimiento (no son ajustes reversibles).</summary>
 public static class SystemTools
@@ -37,7 +37,7 @@ public static class SystemTools
         {
             var (code, output) = Shell.PowerShell(
                 "Enable-ComputerRestore -Drive \"$env:SystemDrive\\\" -ErrorAction SilentlyContinue;" +
-                "Checkpoint-Computer -Description 'WinRaptor' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop; 'OK'");
+                "Checkpoint-Computer -Description 'ArgentFast' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop; 'OK'");
             if (code != 0 || !output.Contains("OK")) throw new Exception(output.Trim());
             return "Punto de restauración creado.";
         }

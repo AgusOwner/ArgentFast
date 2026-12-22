@@ -8,7 +8,7 @@ using System.Text;
 using System.Text.Json;
 using Microsoft.Win32;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 public sealed record Metric(string Label, string Value, Severity Level = Severity.Info);
 
@@ -230,7 +230,7 @@ public static class NetworkLatency
     static async Task<(long bytes, double secs)> Download(string url, CancellationToken ct)
     {
         using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd("WinRaptor/1.0");
+        http.DefaultRequestHeaders.UserAgent.ParseAdd("ArgentFast/1.0");
         var sw = Stopwatch.StartNew();
         long total = 0;
         try
@@ -367,7 +367,7 @@ public static class DnsBench
             rep.Metrics.Add(new("Tu DNS actual", cur.Median < double.MaxValue ? $"{cur.Provider.Name} · {cur.Median:0} ms" : "no responde",
                 cur.Median - best.Median > 15 ? Severity.Warn : Severity.Ok));
         rep.Metrics.Add(new("Dominios probados", $"{Domains.Length} × 2 rondas"));
-        if (DnsTool.HasBackup) rep.Metrics.Add(new("DNS cambiado por WinRaptor", "sí · puedes restaurarlo"));
+        if (DnsTool.HasBackup) rep.Metrics.Add(new("DNS cambiado por ArgentFast", "sí · puedes restaurarlo"));
 
         if (cur is not null && cur.Provider.Primary == best.Provider.Primary)
         {
@@ -432,7 +432,7 @@ public static class DnsTool
 
     public static string Restore()
     {
-        if (!HasBackup) return "El DNS no se cambió con WinRaptor.";
+        if (!HasBackup) return "El DNS no se cambió con ArgentFast.";
         var saved = JsonSerializer.Deserialize<List<Saved>>(File.ReadAllText(FilePath)) ?? new();
         var done = new List<string>();
         foreach (var s in saved)
@@ -532,9 +532,9 @@ public static class Stutter
             rep.Level = Severity.Info;
             rep.Metrics.Add(new("Resolución obtenida", $"{p50 + 1:0.0} ms (se pidió 1 ms)", Severity.Info));
             rep.Findings.Add(new(Severity.Info, "No se pudo medir con precisión",
-                "Windows no dio a WinRaptor un temporizador de 1 ms (suele pasar si la ventana está minimizada o el equipo en ahorro de energía).",
-                "Deja WinRaptor en primer plano, conecta el cargador si es un portátil y pulsa «Repetir»."));
-            rep.Verdict = "Medida no fiable: repite la prueba con WinRaptor en primer plano.";
+                "Windows no dio a ArgentFast un temporizador de 1 ms (suele pasar si la ventana está minimizada o el equipo en ahorro de energía).",
+                "Deja ArgentFast en primer plano, conecta el cargador si es un portátil y pulsa «Repetir»."));
+            rep.Verdict = "Medida no fiable: repite la prueba con ArgentFast en primer plano.";
             return rep;
         }
 

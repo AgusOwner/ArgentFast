@@ -3,7 +3,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Media;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 /// <summary>Driver instalado de un fabricante (los de Microsoft se actualizan con Windows).</summary>
 public sealed class DriverInfo
@@ -165,7 +165,7 @@ public static class Drivers
     public static List<DriverUpdate> SearchUpdates()
     {
         string script =
-            "try { $s = New-Object -ComObject Microsoft.Update.Session; $s.ClientApplicationID = 'WinRaptor';" +
+            "try { $s = New-Object -ComObject Microsoft.Update.Session; $s.ClientApplicationID = 'ArgentFast';" +
             $"$r = $s.CreateUpdateSearcher().Search(\"{Criteria}\");" +
             "$o = @(foreach ($u in $r.Updates) { [pscustomobject]@{ id=$u.Identity.UpdateID; t=$u.Title; p=[string]$u.DriverProvider; c=[string]$u.DriverClass; " +
             "d=$(if($u.DriverVerDate){$u.DriverVerDate.ToString('yyyy-MM-dd')}else{''}); s=[math]::Round($u.MaxDownloadSize/1MB,1); h=[string]$u.DriverHardwareID } });" +
@@ -224,7 +224,7 @@ public static class Drivers
         var idList = string.Join(",", ids.Select(i => "'" + i.Replace("'", "") + "'"));
         var crit = string.Join(" or ", ids.Select(i => $"IsInstalled=0 and UpdateID='{i.Replace("'", "")}'")); // WUA solo admite OR en el nivel superior
         string script =
-            "try { $s = New-Object -ComObject Microsoft.Update.Session; $s.ClientApplicationID = 'WinRaptor';" +
+            "try { $s = New-Object -ComObject Microsoft.Update.Session; $s.ClientApplicationID = 'ArgentFast';" +
             $"$ids = @({idList}); 'STAGE|search';" +
             $"$r = $s.CreateUpdateSearcher().Search(\"{crit}\");" +
             "foreach ($u in $r.Updates) { $id = $u.Identity.UpdateID; if ($ids -notcontains $id) { continue };" +

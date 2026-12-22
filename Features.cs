@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 // ======================= Diagnóstico =======================
 
@@ -298,7 +298,7 @@ public static class Profiles
 
 // ======================= Historial de cambios =======================
 
-/// <summary>Una foto del estado tras un cambio: qué ajustes aplicó WinRaptor y cómo estaban los programas de inicio.</summary>
+/// <summary>Una foto del estado tras un cambio: qué ajustes aplicó ArgentFast y cómo estaban los programas de inicio.</summary>
 public sealed class HistoryEntry
 {
     public string Id { get; set; } = Guid.NewGuid().ToString("N");
@@ -325,7 +325,7 @@ public static class History
 
     public static void Save(List<HistoryEntry> list)
     {
-        // Se conserva siempre el primer punto («Antes de usar WinRaptor»).
+        // Se conserva siempre el primer punto («Antes de usar ArgentFast»).
         if (list.Count > MaxEntries) list.RemoveRange(1, list.Count - MaxEntries);
         var tmp = FilePath + ".tmp";
         File.WriteAllText(tmp, JsonSerializer.Serialize(list, Opts));

@@ -3,7 +3,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 // ======================= Problemas de pantalla =======================
 // Busca la causa de los pantallazos negros breves y parpadeos: reinicios del driver de la GPU (TDR),
@@ -36,7 +36,7 @@ public sealed class VideoReport
     public string ToText()
     {
         var sb = new StringBuilder();
-        sb.AppendLine($"WinRaptor · Informe de problemas de pantalla · {At:dd/MM/yyyy HH:mm}");
+        sb.AppendLine($"ArgentFast · Informe de problemas de pantalla · {At:dd/MM/yyyy HH:mm}");
         sb.AppendLine(new string('=', 64));
         sb.AppendLine($"Veredicto: {Verdict}");
         sb.AppendLine(VerdictDetail);

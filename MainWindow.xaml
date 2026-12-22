@@ -1,8 +1,8 @@
-<Window x:Class="WinPulse.MainWindow"
+<Window x:Class="ArgentFast.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="clr-namespace:WinPulse"
-        Title="WinRaptor Optimizer" Icon="pack://application:,,,/WinRaptor.ico" Width="1260" Height="860" MinWidth="980" MinHeight="620"
+        xmlns:local="clr-namespace:ArgentFast"
+        Title="ArgentFast Optimizer" Icon="pack://application:,,,/ArgentFast.ico" Width="1260" Height="860" MinWidth="980" MinHeight="620"
         WindowStartupLocation="CenterScreen" ResizeMode="CanResize"
         Background="{StaticResource Bg}" Foreground="{StaticResource Text}"
         FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
@@ -75,7 +75,7 @@
                         <Image Source="pack://application:,,,/mark-bold.png" Width="50" Height="50" Margin="-4,0,0,0"
                                RenderOptions.BitmapScalingMode="HighQuality"/>
                         <StackPanel Margin="8,0,0,0" VerticalAlignment="Center">
-                            <TextBlock Text="WinRaptor" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="Bold"/>
+                            <TextBlock Text="ArgentFast" FontFamily="{StaticResource Display}" FontSize="18" FontWeight="Bold"/>
                             <TextBlock Text="OPTIMIZER" FontSize="10" FontWeight="Bold" Foreground="{StaticResource Muted}"/>
                         </StackPanel>
                     </StackPanel>
@@ -124,6 +124,8 @@
                                 </StackPanel>
                             </DockPanel>
                         </Border>
+                        <Button Style="{StaticResource Link}" Content="Discord" HorizontalAlignment="Center" Margin="0,8,0,0"
+                                ToolTip="Únete a nuestro Discord" Click="Discord_Click"/>
                         <TextBlock x:Name="VersionText" Foreground="#4B5568" FontSize="10.5" HorizontalAlignment="Center" Margin="0,8,0,0"
                                    Cursor="Hand" ToolTip="Pulsa para buscar actualizaciones" MouseLeftButtonUp="VersionText_Click"/>
                         <Border x:Name="UpdateChip" Visibility="Collapsed" Background="#2A2350" CornerRadius="7" Padding="10,5" Margin="0,8,0,0"
@@ -287,7 +289,7 @@
                                     <TextBlock Foreground="#8892B0" Margin="0,4,0,0" FontSize="12" TextWrapping="Wrap"
                                                Text="Cada cambio guarda el valor original: todo se puede deshacer."/>
                                     <Border x:Name="HeroProfile" HorizontalAlignment="Left" CornerRadius="9" Padding="10,5" Margin="0,12,0,0" BorderThickness="1" Cursor="Hand"
-                                            MouseLeftButtonUp="ProfileChip_Click" ToolTip="Perfil que WinRaptor detecta según los ajustes que tienes activos">
+                                            MouseLeftButtonUp="ProfileChip_Click" ToolTip="Perfil que ArgentFast detecta según los ajustes que tienes activos">
                                         <StackPanel Orientation="Horizontal">
                                             <Ellipse x:Name="HeroProfileDot" Width="8" Height="8" VerticalAlignment="Center"/>
                                             <TextBlock Text="PERFIL ACTIVO" FontSize="10" FontWeight="Bold" Foreground="#A5B4FC" Margin="8,0,0,0" VerticalAlignment="Center"/>
@@ -576,7 +578,7 @@
                                     </StackPanel>
                                 </Button>
                                 <Button x:Name="AppsMarkRec" Click="AppsMarkRecommended_Click" Margin="10,0,0,0" Padding="14,8" IsEnabled="False"
-                                        ToolTip="Marca solo las que WinRaptor recomienda quitar a cualquiera">
+                                        ToolTip="Marca solo las que ArgentFast recomienda quitar a cualquiera">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE73E;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                         <TextBlock Text="Marcar recomendadas"/>
@@ -669,9 +671,9 @@
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
 
-                        <!-- Quitadas con WinRaptor -->
+                        <!-- Quitadas con ArgentFast -->
                         <StackPanel x:Name="AppsRemovedBox" Visibility="Collapsed" Margin="0,10,10,0">
-                            <TextBlock Text="QUITADAS CON WINRAPTOR" Style="{StaticResource Label}" Margin="2,0,0,10"/>
+                            <TextBlock Text="QUITADAS CON ARGENTFAST" Style="{StaticResource Label}" Margin="2,0,0,10"/>
                             <ItemsControl x:Name="AppsRemoved">
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate>
@@ -698,7 +700,7 @@
                         <Border x:Name="AppsProtectedBox" Style="{StaticResource CardBorder}" Margin="0,10,10,10" Visibility="Collapsed">
                             <StackPanel>
                                 <TextBlock Text="PROTEGIDAS EN TU EQUIPO" Style="{StaticResource Label}"/>
-                                <TextBlock Text="Estas apps y componentes son necesarios y WinRaptor nunca los quitará." Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,10"/>
+                                <TextBlock Text="Estas apps y componentes son necesarios y ArgentFast nunca los quitará." Foreground="{StaticResource Muted}" FontSize="11" Margin="0,2,0,10"/>
                                 <ItemsControl x:Name="AppsProtected">
                                     <ItemsControl.ItemsPanel>
                                         <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
@@ -1247,7 +1249,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xEA18;" FontFamily="{StaticResource Icons}" FontSize="18" Foreground="#34D399" VerticalAlignment="Center"/>
                                     <TextBlock Foreground="#94A3B8" FontSize="12" TextWrapping="Wrap" Margin="14,0,0,0" MaxWidth="880" VerticalAlignment="Center"
-                                               Text="Nunca se cierran tus juegos, Steam, Epic, Battle.net, Riot, Roblox, EA, Ubisoft, Xbox, Discord ni los programas de tus drivers. Al terminar, servicios, plan de energía y notificaciones vuelven exactamente a como estaban, aunque WinRaptor se cierre a mitad de la partida."/>
+                                               Text="Nunca se cierran tus juegos, Steam, Epic, Battle.net, Riot, Roblox, EA, Ubisoft, Xbox, Discord ni los programas de tus drivers. Al terminar, servicios, plan de energía y notificaciones vuelven exactamente a como estaban, aunque ArgentFast se cierre a mitad de la partida."/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
@@ -1283,7 +1285,7 @@
                                     </StackPanel>
                                 </Grid>
                                 <StackPanel Grid.Column="1" Margin="28,0,20,0" VerticalAlignment="Center">
-                                    <TextBlock Text="ASESOR WINRAPTOR" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
+                                    <TextBlock Text="ASESOR ARGENTFAST" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
                                     <TextBlock x:Name="TipsTitle" FontFamily="{StaticResource Display}" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                     <TextBlock x:Name="TipsSummary" Foreground="#CBD5E1" Margin="0,6,0,0" TextWrapping="Wrap"/>
                                     <WrapPanel Margin="0,12,0,0">
@@ -1458,7 +1460,7 @@
                                 </Grid>
                                 <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
                                     <TextBlock Text="Buscando drivers nuevos en Windows Update…" FontWeight="SemiBold"/>
-                                    <TextBlock x:Name="DrvSearchHint" Text="La primera búsqueda puede tardar unos minutos. Mientras tanto puedes seguir usando WinRaptor." Foreground="{StaticResource Sub}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="DrvSearchHint" Text="La primera búsqueda puede tardar unos minutos. Mientras tanto puedes seguir usando ArgentFast." Foreground="{StaticResource Sub}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </DockPanel>
                         </Border>
@@ -1586,7 +1588,7 @@
                                     </StackPanel>
                                 </Button>
                                 <StackPanel VerticalAlignment="Center">
-                                    <TextBlock Text="DESDE QUE USAS WINRAPTOR" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
+                                    <TextBlock Text="DESDE QUE USAS ARGENTFAST" FontSize="11" FontWeight="Bold" Foreground="#A5B4FC"/>
                                     <TextBlock x:Name="BASince" FontFamily="{StaticResource Display}" FontSize="22" FontWeight="Bold" Margin="0,4,0,0" TextWrapping="Wrap"/>
                                     <TextBlock x:Name="BASummary" Foreground="#CBD5E1" Margin="0,6,0,0" TextWrapping="Wrap"/>
                                 </StackPanel>
@@ -1638,7 +1640,7 @@
                                 <DockPanel Margin="0,0,0,10">
                                     <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                         <Border Width="16" Height="4" CornerRadius="2" Background="#4B5568" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Antes de WinRaptor" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,14,0"/>
+                                        <TextBlock Text="Antes de ArgentFast" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,14,0"/>
                                         <Border Width="16" Height="6" CornerRadius="3" Background="{StaticResource AccentGrad}" VerticalAlignment="Center"/>
                                         <TextBlock Text="Ahora" Foreground="{StaticResource Sub}" FontSize="11" Margin="6,0,0,0"/>
                                     </StackPanel>
@@ -1855,7 +1857,7 @@
                                         <TextBlock x:Name="VideoLiveStatus" FontWeight="SemiBold" TextWrapping="Wrap"/>
                                     </DockPanel>
                                     <TextBlock Foreground="{StaticResource Sub}" TextWrapping="Wrap" Margin="20,4,0,0"
-                                               Text="Usa el PC con normalidad. Cuando la pantalla se vaya a negro, pulsa «Pasó ahora» o Ctrl+Mayús+F12 (funciona dentro de juegos) y WinRaptor te dice qué lo causó."/>
+                                               Text="Usa el PC con normalidad. Cuando la pantalla se vaya a negro, pulsa «Pasó ahora» o Ctrl+Mayús+F12 (funciona dentro de juegos) y ArgentFast te dice qué lo causó."/>
                                     <Border x:Name="VideoMarkCard" Background="#1A1F2A" CornerRadius="10" Padding="14,10" Margin="20,12,0,0" Visibility="Collapsed">
                                         <StackPanel>
                                             <TextBlock x:Name="VideoMarkTitle" FontWeight="SemiBold" TextWrapping="Wrap"/>
@@ -2206,7 +2208,7 @@
                             <Grid x:Name="CometInner" Margin="19" RenderTransformOrigin="0.5,0.5">
                                 <Grid.RenderTransform><RotateTransform x:Name="RotInner"/></Grid.RenderTransform>
                             </Grid>
-                            <!-- Raptor que respira -->
+                            <!-- Dragón que respira -->
                             <Image x:Name="BusyMark" Source="pack://application:,,,/mark-bold.png" Width="44" Height="44" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5">
                                 <Image.RenderTransform><ScaleTransform x:Name="BreathS"/></Image.RenderTransform>
                                 <Image.Effect><DropShadowEffect Color="#8B5CF6" BlurRadius="14" ShadowDepth="0" Opacity="0.6"/></Image.Effect>
@@ -2543,7 +2545,7 @@
                         <Image.Effect><DropShadowEffect Color="White" BlurRadius="16" ShadowDepth="0" Opacity="0.85"/></Image.Effect>
                     </Image>
                 </Grid>
-                <TextBlock x:Name="SplashTitle" Text="WinRaptor" FontFamily="{StaticResource Display}" FontSize="32" FontWeight="Bold"
+                <TextBlock x:Name="SplashTitle" Text="ArgentFast" FontFamily="{StaticResource Display}" FontSize="32" FontWeight="Bold"
                            HorizontalAlignment="Center" Margin="0,6,0,0" Opacity="0"/>
                 <TextBlock x:Name="SplashSub" Text="O P T I M I Z E R" Foreground="{StaticResource Muted}" FontSize="11" FontWeight="Bold"
                            HorizontalAlignment="Center" Margin="0,4,0,0" Opacity="0"/>

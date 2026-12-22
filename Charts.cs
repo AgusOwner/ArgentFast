@@ -5,7 +5,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 public sealed record ChartBar(string Label, double Value, string Display, Severity Level = Severity.Info);
 

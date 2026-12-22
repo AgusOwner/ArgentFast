@@ -7,7 +7,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 public partial class MainWindow : Window
 {
@@ -27,7 +27,7 @@ public partial class MainWindow : Window
         ("seguridad", "Seguridad", "\uEA18", "Ajustes que refuerzan la protección del equipo."),
         ("reparacion", "Reparación", "\uE7BA", "Desbloquea herramientas de Windows que un virus o una política hayan deshabilitado."),
         ("historial", "Historial de cambios", "", "Cada cambio guarda un punto. Un clic en «Volver aquí» deja el equipo como estaba en ese momento."),
-        ("antesdespues", "Antes y después", "\uE8AB", "Compara tu equipo antes de WinRaptor con cómo está ahora: ajustes, programas de inicio, arranque y mediciones."),
+        ("antesdespues", "Antes y después", "\uE8AB", "Compara tu equipo antes de ArgentFast con cómo está ahora: ajustes, programas de inicio, arranque y mediciones."),
         ("diagnostico", "Diagnóstico", "\uE9D9", "Revisa el estado del equipo y te dice qué conviene arreglar."),
         ("pantalla", "Problemas de pantalla", "", "Averigua por qué la pantalla se va a negro un instante o parpadea: driver de la gráfica, escritorio de Windows o la señal del cable y el monitor."),
         ("arranque", "Programas de inicio", "\uE7E8", "Elige qué programas arrancan con Windows. Igual que el Administrador de tareas: no se borra nada."),
@@ -36,7 +36,7 @@ public partial class MainWindow : Window
         ("sonido", "Sonido y micrófono", "\uE767", "Accesos rápidos a sonido, micrófono y permisos de privacidad de Windows."),
         ("apps", "Quitar apps de Microsoft", "\uE71D", "Desinstala las apps de Microsoft y de serie que no usas. La Microsoft Store y todo lo necesario están protegidos."),
         ("herramientas", "Herramientas", "\uE90F", "Mantenimiento puntual y accesos rápidos a la configuración de Windows."),
-        ("registro", "Actividad", "\uE81C", "Todo lo que WinRaptor ha hecho en esta sesión."),
+        ("registro", "Actividad", "\uE81C", "Todo lo que ArgentFast ha hecho en esta sesión."),
     };
 
     readonly TweakEngine _engine;
@@ -55,7 +55,7 @@ public partial class MainWindow : Window
         InitializeComponent();
         FitToScreen();
         FeatHero.SizeChanged += (_, _) => FeatClip.Rect = new Rect(0, 0, FeatHero.ActualWidth, FeatHero.ActualHeight);
-        // Si el modo juego está activo al cerrar WinRaptor, se restaura todo antes de salir.
+        // Si el modo juego está activo al cerrar ArgentFast, se restaura todo antes de salir.
         Closing += async (_, e) =>
         {
             if (_game?.Active != true || _closingAfterGame) return;
@@ -128,7 +128,7 @@ public partial class MainWindow : Window
             HomePanel.ScrollToTop();
             _ = CheckForUpdatesAsync(manual: false);
             int act = _all.Count(v => v.IsApplied);
-            _ = Task.Run(() => { try { Snapshots.TakeIfOlder(TimeSpan.FromHours(6), "Al abrir WinRaptor", act); } catch (Exception ex) { Log.Write("Medición automática: " + ex.Message); } });
+            _ = Task.Run(() => { try { Snapshots.TakeIfOlder(TimeSpan.FromHours(6), "Al abrir ArgentFast", act); } catch (Exception ex) { Log.Write("Medición automática: " + ex.Message); } });
         };
     }
 
@@ -173,11 +173,11 @@ public partial class MainWindow : Window
         }
         var notes = r.Notes.Trim();
         if (notes.Length > 900) notes = notes[..900] + "…";
-        var msg = $"Hay una versión nueva de WinRaptor: v{r.Version.ToString(3)} (tienes v{Updater.Current.ToString(3)}).\n\n" +
+        var msg = $"Hay una versión nueva de ArgentFast: v{r.Version.ToString(3)} (tienes v{Updater.Current.ToString(3)}).\n\n" +
                   (notes.Length > 0 ? "Novedades:\n" + notes + "\n\n" : "") +
-                  "Se descargará e instalará ahora y WinRaptor se volverá a abrir.\n" +
+                  "Se descargará e instalará ahora y ArgentFast se volverá a abrir.\n" +
                   "Tus ajustes aplicados, historial, perfiles y preferencias se conservan.\n\n¿Actualizar?";
-        if (MessageBox.Show(this, msg, "Actualizar WinRaptor", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (MessageBox.Show(this, msg, "Actualizar ArgentFast", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
 
         _updating = true;
         UpdateChip.IsEnabled = false;
@@ -191,7 +191,7 @@ public partial class MainWindow : Window
         {
             Log.Write("Error al actualizar: " + ex.Message);
             UpdateChipText.Text = $"Actualizar a v{r.Version.ToString(3)}";
-            MessageBox.Show(this, "No se pudo actualizar:\n" + ex.Message + "\n\nTu versión actual sigue intacta.", "WinRaptor",
+            MessageBox.Show(this, "No se pudo actualizar:\n" + ex.Message + "\n\nTu versión actual sigue intacta.", "ArgentFast",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         finally
@@ -251,7 +251,7 @@ public partial class MainWindow : Window
         Motion.Enter(SplashSub, 10, 320, 500);
         Motion.Enter(SplashProgress, 8, 420, 500);
 
-        // El raptor aparece de la cola a la cabeza…
+        // El dragón aparece de la cola a la cabeza…
         var ease = new CubicEase { EasingMode = EasingMode.EaseInOut };
         var solid = new GradientStop(Colors.White, 0);
         var fade = new GradientStop(Colors.Transparent, 0.1);
@@ -288,6 +288,12 @@ public partial class MainWindow : Window
         var glow = new DoubleAnimation(0.55, 1, TimeSpan.FromMilliseconds(975))
         { AutoReverse = true, RepeatBehavior = RepeatBehavior.Forever, EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut } };
         SplashGlow.BeginAnimation(OpacityProperty, glow);
+    }
+
+    void Discord_Click(object sender, RoutedEventArgs e)
+    {
+        try { Process.Start(new ProcessStartInfo("https://discord.gg/gsMxTZYufp") { UseShellExecute = true }); }
+        catch (Exception ex) { Log.Write("Discord: " + ex.Message); }
     }
 
     void SplashStep(string text, double frac)
@@ -646,7 +652,7 @@ public partial class MainWindow : Window
             >= 0.5 => "Buen punto de partida, aún hay margen",
             _ => "Hay bastante que optimizar"
         };
-        AppliedSummary.Text = $"{active} de {_all.Count} optimizaciones activas · {mine} aplicadas con WinRaptor · {_all.Count - active} disponibles";
+        AppliedSummary.Text = $"{active} de {_all.Count} optimizaciones activas · {mine} aplicadas con ArgentFast · {_all.Count - active} disponibles";
     }
 
     void SetArc(double frac)
@@ -704,7 +710,7 @@ public partial class MainWindow : Window
     async void Profile_Click(object sender, RoutedEventArgs e)
     {
         int level = int.Parse((string)((Button)sender).Tag);
-        _settings.LastProfile = null; // perfil de WinRaptor: se detecta por nivel
+        _settings.LastProfile = null; // perfil de ArgentFast: se detecta por nivel
         _settings.Save();
         string name = level switch { 3 => "Avanzado", 2 => "Medio", _ => "Básico" };
         var set = _all.Where(v => v.T.Rank <= level && v.IsAvailable).ToList();
@@ -850,7 +856,7 @@ public partial class MainWindow : Window
     {
         try
         {
-            Process.Start(new ProcessStartInfo("shutdown.exe", "/r /t 10 /c \"WinRaptor: reinicio para completar los cambios\"")
+            Process.Start(new ProcessStartInfo("shutdown.exe", "/r /t 10 /c \"ArgentFast: reinicio para completar los cambios\"")
             { CreateNoWindow = true, UseShellExecute = false });
             Log.Write("Reinicio solicitado por el usuario para completar los cambios.");
             HideRebootDialog();
@@ -932,7 +938,7 @@ public partial class MainWindow : Window
             return;
         }
         var (res, items) = await ShowPreviewAsync(title,
-            "Esto es lo que WinRaptor cambiaría en tu sistema. Quita lo que no quieras y abre «Ver qué cambia exactamente» para ver cada valor. Nada se toca hasta que pulses «Aplicar».",
+            "Esto es lo que ArgentFast cambiaría en tu sistema. Quita lo que no quieras y abre «Ver qué cambia exactamente» para ver cada valor. Nada se toca hasta que pulses «Aplicar».",
             candidates, alreadyActive, allowMark: true);
         if (res == PreviewResult.Cancel || items.Count == 0) return;
         foreach (var v in _all) v.IsSelected = false;
@@ -1101,7 +1107,7 @@ public partial class MainWindow : Window
         Ripple(Ripple1, Rip1S, 0);
         Ripple(Ripple2, Rip2S, 1000);
 
-        // El raptor «respira».
+        // El dragón «respira».
         var breath = new DoubleAnimation(0.93, 1.05, TimeSpan.FromMilliseconds(1000))
         { AutoReverse = true, RepeatBehavior = forever, EasingFunction = new SineEase { EasingMode = EasingMode.EaseInOut } };
         BreathS.BeginAnimation(ScaleTransform.ScaleXProperty, breath);
@@ -1199,7 +1205,7 @@ public partial class MainWindow : Window
                 {
                     Log.Write("No se pudo crear el punto de restauración: " + ex.Message);
                     var go = MessageBox.Show(this, "No se pudo crear el punto de restauración:\n" + ex.Message +
-                        "\n\nLos cambios se podrán deshacer igualmente desde WinRaptor. ¿Continuar?",
+                        "\n\nLos cambios se podrán deshacer igualmente desde ArgentFast. ¿Continuar?",
                         "Punto de restauración", MessageBoxButton.YesNo, MessageBoxImage.Warning);
                     if (go != MessageBoxResult.Yes) return;
                 }
@@ -1223,7 +1229,7 @@ public partial class MainWindow : Window
         var todo = _all.Where(v => v.IsSelected && v.CanUndo).ToList();
         if (todo.Count == 0)
         {
-            ShowToast("Ninguno de los seleccionados se aplicó con WinRaptor: no hay nada que deshacer.");
+            ShowToast("Ninguno de los seleccionados se aplicó con ArgentFast: no hay nada que deshacer.");
             return;
         }
         await RevertMany(todo);
@@ -1237,8 +1243,8 @@ public partial class MainWindow : Window
     async void UndoAll_Click(object sender, RoutedEventArgs e)
     {
         var todo = _all.Where(v => v.CanUndo).ToList();
-        if (todo.Count == 0) { ShowToast("No hay cambios de WinRaptor que deshacer."); return; }
-        if (MessageBox.Show(this, $"¿Deshacer los {todo.Count} ajustes aplicados con WinRaptor?", "Deshacer todo",
+        if (todo.Count == 0) { ShowToast("No hay cambios de ArgentFast que deshacer."); return; }
+        if (MessageBox.Show(this, $"¿Deshacer los {todo.Count} ajustes aplicados con ArgentFast?", "Deshacer todo",
                 MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         await RevertMany(todo);
     }
@@ -1282,7 +1288,7 @@ public partial class MainWindow : Window
         ShowBusy(true);
         Root.IsEnabled = false;
         try { await work(detail => Dispatcher.Invoke(() => SetBusyDetail(detail))); }
-        catch (Exception ex) { Log.Write("Error: " + ex.Message); MessageBox.Show(this, ex.Message, "WinRaptor", MessageBoxButton.OK, MessageBoxImage.Error); }
+        catch (Exception ex) { Log.Write("Error: " + ex.Message); MessageBox.Show(this, ex.Message, "ArgentFast", MessageBoxButton.OK, MessageBoxImage.Error); }
         finally
         {
             Root.IsEnabled = true;
@@ -1648,14 +1654,14 @@ public partial class MainWindow : Window
     static string Names(List<TweakVM> list) =>
         string.Join(", ", list.Take(4).Select(v => v.Title)) + (list.Count > 4 ? $" y {list.Count - 4} más" : "");
 
-    /// <summary>Primer arranque: crea «Antes de usar WinRaptor» y, si ya había cambios, una foto del estado actual.</summary>
+    /// <summary>Primer arranque: crea «Antes de usar ArgentFast» y, si ya había cambios, una foto del estado actual.</summary>
     void InitHistory()
     {
         if (_history.Count > 0) return;
         var startup = History.StartupSnapshot();
         _history.Add(new HistoryEntry
         {
-            Title = "Antes de usar WinRaptor", Detail = "Ningún ajuste aplicado por WinRaptor.",
+            Title = "Antes de usar ArgentFast", Detail = "Ningún ajuste aplicado por ArgentFast.",
             At = _engine.State.Applied.Values.Select(a => a.At).DefaultIfEmpty(DateTime.Now).Min().AddSeconds(-1),
             Startup = startup
         });
@@ -1685,7 +1691,7 @@ public partial class MainWindow : Window
             if (added > 0) parts.Add($"+{added} ajustes");
             if (removed > 0) parts.Add($"−{removed} ajustes");
             if (sChanged > 0) parts.Add($"{sChanged} programas de inicio");
-            detail = $"{string.Join(" · ", parts)} · {applied.Count} activos con WinRaptor" + (detail.Length > 0 ? $"\n{detail}" : "");
+            detail = $"{string.Join(" · ", parts)} · {applied.Count} activos con ArgentFast" + (detail.Length > 0 ? $"\n{detail}" : "");
         }
         _history.Add(new HistoryEntry
         {
@@ -2091,7 +2097,7 @@ public partial class MainWindow : Window
             GameState.Text = "MODO JUEGO ACTIVO";
             GameState.Foreground = Palette.BasicFg;
             GameTitle.Text = $"Activo desde las {s.StartedAt:HH:mm}";
-            GameSub.Text = "Al terminar, pulsa «Terminar y restaurar». Si cierras WinRaptor, lo restaura solo.";
+            GameSub.Text = "Al terminar, pulsa «Terminar y restaurar». Si cierras ArgentFast, lo restaura solo.";
             GameStatApps.Text = $"{s.ClosedNames.Count} apps cerradas";
             GameStatSvc.Text = $"{s.StoppedServices.Count} tareas pausadas";
             GameStatRam.Text = $"{s.FreedMb:0} MB liberados";
@@ -2494,7 +2500,7 @@ public partial class MainWindow : Window
         int total = _all.Count;
         int nowActive = _all.Count(v => v.IsApplied);
         int mine = _all.Count(v => v.CanUndo);
-        int beforeActive = nowActive - mine; // lo que Windows ya traía: los aplicados por WinRaptor guardan su valor original
+        int beforeActive = nowActive - mine; // lo que Windows ya traía: los aplicados por ArgentFast guardan su valor original
         var first = _engine.State.Applied.Values.Select(a => a.At).DefaultIfEmpty(DateTime.Now).Min();
         if (_history.Count > 0 && _history[0].At < first) first = _history[0].At;
 
@@ -2510,7 +2516,7 @@ public partial class MainWindow : Window
         // --- Resumen ---
         int days = Math.Max(0, (int)(DateTime.Now - first).TotalDays);
         BASince.Text = days == 0 ? $"Hoy has aplicado {mine} optimizaciones" : $"{days} {(days == 1 ? "día" : "días")} optimizando · {mine} cambios activos";
-        BASummary.Text = $"Primer cambio el {first:dd/MM/yyyy} a las {first:HH:mm}. El «antes» sale de los valores originales que WinRaptor guardó antes de tocar cada ajuste.";
+        BASummary.Text = $"Primer cambio el {first:dd/MM/yyyy} a las {first:HH:mm}. El «antes» sale de los valores originales que ArgentFast guardó antes de tocar cada ajuste.";
 
         // --- Tarjetas ---
         string Pct(int n) => $"{(total == 0 ? 0 : 100.0 * n / total):0}%";
@@ -2531,7 +2537,7 @@ public partial class MainWindow : Window
                     Note = "Programas que arrancan con Windows. Menos = arranque más rápido." },
             new() { Glyph = "", Label = "SERVICIOS INNECESARIOS", Before = svcBefore.ToString(), After = svcNow.ToString(),
                     Delta = svcBefore == svcNow ? "" : $"−{svcBefore - svcNow}", Better = svcBefore == svcNow ? null : true,
-                    Note = "Servicios de la lista de WinRaptor que siguen funcionando en segundo plano." },
+                    Note = "Servicios de la lista de ArgentFast que siguen funcionando en segundo plano." },
             new() { Glyph = "", Label = "PRIVACIDAD", Before = $"{privBefore}/{priv.Count}", After = $"{privNow}/{priv.Count}",
                     Delta = privNow == privBefore ? "" : $"+{privNow - privBefore}", Better = privNow == privBefore ? null : true,
                     Note = "Protecciones de privacidad activas (telemetría, anuncios, IA…)." },
@@ -2569,18 +2575,18 @@ public partial class MainWindow : Window
             int split = boots.FindIndex(b => b.At >= first);
             BABoot.SplitAt = split;
             BABoot.SplitLeft = "ANTES";
-            BABoot.SplitRight = "CON WINRAPTOR";
+            BABoot.SplitRight = "CON ARGENTFAST";
             BABoot.Threshold = 0;
             BABoot.SetData(boots.Select(b => b.Seconds).ToList(), true);
             BABootHint.Text = split > 0
                 ? $"Cada punto es un arranque registrado por Windows. La zona marcada empieza con tu primer cambio ({first:dd/MM})."
-                : "Cada punto es un arranque registrado por Windows. Aún no hay arranques anteriores a WinRaptor en el registro.";
+                : "Cada punto es un arranque registrado por Windows. Aún no hay arranques anteriores a ArgentFast en el registro.";
         }
 
         // --- Mediciones ---
         if (snaps.Count == 0)
         {
-            BAMeasureHint.Text = "Aún no hay mediciones. Pulsa «Medir ahora»: WinRaptor también mide solo al abrirse y antes de cada cambio.";
+            BAMeasureHint.Text = "Aún no hay mediciones. Pulsa «Medir ahora»: ArgentFast también mide solo al abrirse y antes de cada cambio.";
             BAMeasures.ItemsSource = null;
             BAColFirst.Text = BAColLast.Text = "";
         }
@@ -2592,7 +2598,7 @@ public partial class MainWindow : Window
             BAColLast.Text = snaps.Count > 1 ? $"ÚLTIMA · {l.At:dd/MM HH:mm}" : "ÚLTIMA";
             BAMeasureHint.Text = snaps.Count == 1
                 ? "Solo hay una medición. Vuelve tras reiniciar o después de aplicar cambios para ver la diferencia."
-                : $"{snaps.Count} mediciones guardadas. WinRaptor mide al abrirse y antes de cada cambio; los efectos de muchos ajustes se notan tras reiniciar.";
+                : $"{snaps.Count} mediciones guardadas. ArgentFast mide al abrirse y antes de cada cambio; los efectos de muchos ajustes se notan tras reiniciar.";
             static MeasureRowVM R(string label, double a, double b, string fmt, string unit) => new()
             {
                 Label = label, First = a.ToString(fmt) + unit, Last = b.ToString(fmt) + unit,

@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Media;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 public abstract class Observable : INotifyPropertyChanged
 {

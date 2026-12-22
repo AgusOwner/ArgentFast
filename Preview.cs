@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Windows;
 using System.Windows.Media;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 /// <summary>Un ajuste dentro de la vista previa: se puede quitar de la lista y ver qué toca exactamente.</summary>
 public sealed class PreviewItemVM : Observable
@@ -18,7 +18,7 @@ public sealed class PreviewItemVM : Observable
     public Visibility RestartVisibility => V.RestartVisibility;
     public string BreaksText => V.BreaksText;
     public Visibility BreaksVisibility => V.BreaksVisibility;
-    public ImpactKind Impact => WinPulse.Impact.Of(V.T);
+    public ImpactKind Impact => ArgentFast.Impact.Of(V.T);
     public Visibility KernelVisibility => Impact == ImpactKind.Kernel ? Visibility.Visible : Visibility.Collapsed;
 
     bool _include = true;
@@ -123,7 +123,7 @@ public static class Preview
             };
             list.Add(line);
         }
-        list.Add("WinRaptor guarda el valor original de cada cambio: «Deshacer» lo deja exactamente como estaba.");
+        list.Add("ArgentFast guarda el valor original de cada cambio: «Deshacer» lo deja exactamente como estaba.");
         return list;
     }
 

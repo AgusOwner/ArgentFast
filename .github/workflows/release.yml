@@ -3,7 +3,7 @@ name: Publicar versión
 # Dos formas de publicar una versión nueva:
 #  1. Actions → «Publicar versión» → Run workflow → escribe la versión (por ejemplo 2.6.0).
 #  2. Crear y subir una etiqueta:  git tag v2.6.0  y  git push origin v2.6.0
-# En ambos casos se compila WinRaptor.exe en Windows y se crea la Release con el .exe adjunto.
+# En ambos casos se compila ArgentFast.exe en Windows y se crea la Release con el .exe adjunto.
 # La app instalada la detecta sola y se actualiza sin perder la configuración.
 
 on:
@@ -47,10 +47,10 @@ jobs:
           "version=$v" >> $env:GITHUB_OUTPUT
           "tag=v$v"    >> $env:GITHUB_OUTPUT
 
-      - name: Compilar WinRaptor.exe (un solo archivo, sin necesidad de instalar .NET)
+      - name: Compilar ArgentFast.exe (un solo archivo, sin necesidad de instalar .NET)
         shell: pwsh
         run: >
-          dotnet publish WinPulse.csproj -c Release -r win-x64 --self-contained true
+          dotnet publish ArgentFast.csproj -c Release -r win-x64 --self-contained true
           -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
           -p:DebugType=none -p:Version=${{ steps.ver.outputs.version }}
           -o out
@@ -63,7 +63,7 @@ jobs:
           PRERELEASE: ${{ github.event.inputs.prerelease }}
         run: |
           $tag = "${{ steps.ver.outputs.tag }}"
-          $ghArgs = @($tag, "out/WinRaptor.exe", "--title", "WinRaptor $tag", "--target", "$env:GITHUB_SHA")
+          $ghArgs = @($tag, "out/ArgentFast.exe", "--title", "ArgentFast $tag", "--target", "$env:GITHUB_SHA")
           if ($env:NOTES) { $ghArgs += @("--notes", $env:NOTES) } else { $ghArgs += "--generate-notes" }
           if ($env:PRERELEASE -eq 'true') { $ghArgs += "--prerelease" }
           gh release create @ghArgs

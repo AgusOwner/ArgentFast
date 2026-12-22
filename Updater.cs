@@ -3,18 +3,18 @@ using System.Net.Http;
 using System.Security.Cryptography;
 using System.Text.Json;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 /// <summary>
 /// Busca versiones nuevas en las Releases de GitHub y se actualiza sin reinstalar.
 /// Solo sustituye el ejecutable: los datos (ajustes aplicados, historial, perfiles…) viven en
-/// %LOCALAPPDATA%\WinPulse y no se tocan.
+/// %LOCALAPPDATA%\ArgentFast y no se tocan.
 /// </summary>
 public static class Updater
 {
-    const string Repo = "NobodyNot543/WinRaptor";
+    const string Repo = "AgusOwner/ArgentFast";
     /// <summary>Nombre del archivo que debe adjuntarse a cada Release.</summary>
-    const string AssetName = "WinRaptor.exe";
+    const string AssetName = "ArgentFast.exe";
 
     public sealed record Release(Version Version, string Tag, string Notes, string DownloadUrl, long Size, string? Sha256, string PageUrl);
 
@@ -26,7 +26,7 @@ public static class Updater
     static HttpClient NewClient(TimeSpan timeout)
     {
         var http = new HttpClient { Timeout = timeout };
-        http.DefaultRequestHeaders.UserAgent.ParseAdd($"WinRaptor/{Current.ToString(3)}");
+        http.DefaultRequestHeaders.UserAgent.ParseAdd($"ArgentFast/{Current.ToString(3)}");
         http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         return http;
     }
@@ -36,7 +36,7 @@ public static class Updater
     {
         using var http = NewClient(TimeSpan.FromSeconds(15));
         // Se revisan todas las versiones publicadas (también las marcadas como beta / pre-release,
-        // que «releases/latest» no devuelve) y se elige la más nueva que tenga un ejecutable de WinRaptor.
+        // que «releases/latest» no devuelve) y se elige la más nueva que tenga un ejecutable de ArgentFast.
         using var resp = await http.GetAsync($"https://api.github.com/repos/{Repo}/releases?per_page=20", ct);
         if (resp.StatusCode == System.Net.HttpStatusCode.NotFound) return null; // repositorio no accesible o sin versiones
         resp.EnsureSuccessStatusCode();
@@ -51,7 +51,7 @@ public static class Updater
             if (best is not null && ver <= best.Version) continue;
             if (FindExe(root.GetProperty("assets")) is not { } a)
             {
-                Log.Write($"Actualizaciones: la versión {tag} no incluye ningún WinRaptor*.exe.");
+                Log.Write($"Actualizaciones: la versión {tag} no incluye ningún ArgentFast*.exe.");
                 continue;
             }
             string? sha = null;
@@ -66,15 +66,15 @@ public static class Updater
         return best;
     }
 
-    /// <summary>El ejecutable adjunto: vale cualquier .exe que empiece por «WinRaptor»
-    /// (WinRaptor.exe, WinRaptor-V2.7.0.exe, WinRaptor Portable.exe…). Si hay varios, se prefiere WinRaptor.exe.</summary>
+    /// <summary>El ejecutable adjunto: vale cualquier .exe que empiece por «ArgentFast»
+    /// (ArgentFast.exe, ArgentFast-V2.7.0.exe, ArgentFast Portable.exe…). Si hay varios, se prefiere ArgentFast.exe.</summary>
     static JsonElement? FindExe(JsonElement assets)
     {
         JsonElement? found = null;
         foreach (var a in assets.EnumerateArray())
         {
             var name = a.GetProperty("name").GetString() ?? "";
-            if (!name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) || !name.StartsWith("WinRaptor", StringComparison.OrdinalIgnoreCase)) continue;
+            if (!name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) || !name.StartsWith("ArgentFast", StringComparison.OrdinalIgnoreCase)) continue;
             if (name.Equals(AssetName, StringComparison.OrdinalIgnoreCase)) return a;
             found ??= a;
         }
@@ -137,7 +137,7 @@ public static class Updater
             File.Move(OldPath, exe); // deja todo como estaba
             throw;
         }
-        Log.Write($"Actualizado a {r.Tag}. Reiniciando WinRaptor…");
+        Log.Write($"Actualizado a {r.Tag}. Reiniciando ArgentFast…");
         Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true, Arguments = "--updated" });
     }
 

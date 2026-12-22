@@ -5,7 +5,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.Win32;
 
-namespace WinPulse;
+namespace ArgentFast;
 
 // ---------- Modelo del catálogo ----------
 
@@ -75,7 +75,7 @@ public sealed class AppState
 public sealed class TweakEngine
 {
     public static readonly string DataDir = System.IO.Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WinPulse");
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ArgentFast");
     static readonly string StatePath = System.IO.Path.Combine(DataDir, "state.json");
     const string IfacesPath = @"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces";
     static readonly JsonSerializerOptions JsonOpts = new() { PropertyNameCaseInsensitive = true, WriteIndented = true };
@@ -88,7 +88,7 @@ public sealed class TweakEngine
     public TweakEngine()
     {
         Directory.CreateDirectory(DataDir);
-        using var s = typeof(TweakEngine).Assembly.GetManifestResourceStream("WinPulse.tweaks.json")
+        using var s = typeof(TweakEngine).Assembly.GetManifestResourceStream("ArgentFast.tweaks.json")
                       ?? throw new InvalidOperationException("Falta el catálogo de ajustes.");
         Tweaks = JsonSerializer.Deserialize<List<Tweak>>(s, JsonOpts) ?? new();
         try
@@ -108,7 +108,7 @@ public sealed class TweakEngine
 
     public bool HasBackup(Tweak t) { lock (_lock) return State.Applied.ContainsKey(t.Id); }
 
-    /// <summary>Ajustes aplicados por WinRaptor, del más antiguo al más reciente.</summary>
+    /// <summary>Ajustes aplicados por ArgentFast, del más antiguo al más reciente.</summary>
     public List<string> AppliedIds()
     {
         lock (_lock) return State.Applied.OrderBy(a => a.Value.At).Select(a => a.Key).ToList();
@@ -599,7 +599,7 @@ public static class Log
     static readonly object Lock = new();
     static readonly List<LogLine> _session = new();
     public static event Action<LogLine>? Written;
-    public static string FilePath => System.IO.Path.Combine(TweakEngine.DataDir, "winpulse.log");
+    public static string FilePath => System.IO.Path.Combine(TweakEngine.DataDir, "argentfast.log");
 
     /// <summary>Copia de las líneas escritas en esta sesión.</summary>
     public static List<LogLine> Session { get { lock (Lock) return _session.ToList(); } }
