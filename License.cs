@@ -16,12 +16,17 @@ namespace ArgentFast;
 public static class License
 {
     const string Server = "https://fastauth.site/api/client/";
-    const string AppName = "ArgentFast";
     const string OwnerId = "2FPeiaHyzw";
-    /// <summary>La versión del panel de Fast, no la del programa.</summary>
-    const string AppVersion = "1.0";
-    /// <summary>Es pública: solo sirve para verificar firmas.</summary>
-    const string PublicKey = "rV19S4w1el6RR7alQzKH3QpDHyKK+o7FmDYUUz5rfEw=";
+
+    /// <summary>Una aplicación del panel de Fast. La versión es la del panel, no la del programa; vacía no se
+    /// comprueba. La clave es pública: solo sirve para verificar firmas.</summary>
+    sealed record App(string Name, string Version, string PublicKey);
+
+    static readonly App Own = new("ArgentFast", "1.0", "rV19S4w1el6RR7alQzKH3QpDHyKK+o7FmDYUUz5rfEw=");
+    /// <summary>Las licencias de ArgentWin con suscripción sub2 o sub3 también abren ArgentFast.</summary>
+    static readonly App Win = new("ArgentWin", "", "zaZXjo3XKX2PeOKhQn5Iv0XYimJr39v2yoYVpAMeQsI=");
+    const string WinStoreKey = @"Software\Argent\ArgentWin";
+    const string SkipValue = "SkipShared";
     /// <summary>Diferencia máxima entre el reloj del servidor y el del equipo, en segundos.</summary>
     const long MaxSkew = 120;
 
@@ -32,12 +37,17 @@ public static class License
     {
         /// <summary>El panel de Fast ya pide otra versión: esta queda sin servicio.</summary>
         public bool Outdated { get; init; }
+        /// <summary>La licencia de ArgentWin es válida pero su suscripción no incluye ArgentFast.</summary>
+        public bool NotIncluded { get; init; }
+        /// <summary>Esa licencia no existe en la aplicación consultada.</summary>
+        public bool Unknown { get; init; }
     }
 
     static readonly Result Valid = new(true, false, "");
     static Result Refused(string message) => new(false, false, Translate(message))
     {
         Outdated = message.StartsWith("Update required", StringComparison.Ordinal),
+        Unknown = message == "Invalid or already used license",
     };
 
     const string StoreKey = @"Software\Argent\ArgentFast";
@@ -63,6 +73,22 @@ public static class License
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException) { return ""; }
     }
 
+    /// <summary>La licencia con la que ArgentWin entró en este equipo, si hay y no se cerró sesión aquí.</summary>
+    public static string SharedKey()
+    {
+        try
+        {
+            using (var own = Registry.CurrentUser.OpenSubKey(StoreKey))
+                if (own?.GetValue(SkipValue) is 1) return "";
+            using var store = Registry.CurrentUser.OpenSubKey(WinStoreKey);
+            return store?.GetValue(StoreValue) is byte[] sealedKey
+                ? Encoding.UTF8.GetString(ProtectedData.Unprotect(sealedKey, null, DataProtectionScope.CurrentUser))
+                : "";
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException
+            or System.Security.SecurityException) { return ""; }
+    }
+
     /// <summary>Cerrar sesión: este equipo deja de recordar la licencia.</summary>
     public static bool Forget()
     {
@@ -70,6 +96,9 @@ public static class License
         {
             using (var store = Registry.CurrentUser.OpenSubKey(StoreKey, writable: true))
                 store?.DeleteValue(StoreValue, throwOnMissingValue: false);
+            // Si no, volvería a entrar solo con la de ArgentWin.
+            using (var own = Registry.CurrentUser.CreateSubKey(StoreKey))
+                own.SetValue(SkipValue, 1, RegistryValueKind.DWord);
             if (File.Exists(OldPath)) File.Delete(OldPath);
             return true;
         }
@@ -87,6 +116,7 @@ public static class License
             using var store = Registry.CurrentUser.CreateSubKey(StoreKey);
             var sealedKey = ProtectedData.Protect(Encoding.UTF8.GetBytes(key), null, DataProtectionScope.CurrentUser);
             store.SetValue(StoreValue, sealedKey, RegistryValueKind.Binary);
+            store.DeleteValue(SkipValue, throwOnMissingValue: false);
             if (File.Exists(OldPath)) File.Delete(OldPath);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or CryptographicException)
@@ -95,23 +125,37 @@ public static class License
         }
     }
 
-    /// <summary>Abre una sesión, presenta la licencia y cierra la sesión.</summary>
+    /// <summary>Una licencia escrita a mano: puede ser de ArgentFast o de ArgentWin.</summary>
     public static async Task<Result> CheckAsync(string key)
+    {
+        var result = await CheckAsync(key, Own);
+        if (!result.Unknown) return result;
+        var shared = await CheckAsync(key, Win);
+        return shared.Unknown ? result : shared;
+    }
+
+    /// <summary>La licencia guardada por ArgentWin.</summary>
+    public static Task<Result> CheckSharedAsync(string key) => CheckAsync(key, Win);
+
+    /// <summary>Abre una sesión, presenta la licencia y cierra la sesión.</summary>
+    static async Task<Result> CheckAsync(string key, App app)
     {
         try
         {
             if (Hwid() is not { } hwid) return Refused("No se pudo identificar este equipo.");
-            var (started, error) = await CallAsync("init", new()
+            var (started, error) = await CallAsync(app, "init", new()
             {
-                ["owner_id"] = OwnerId, ["name"] = AppName, ["version"] = AppVersion, ["hwid"] = hwid,
+                ["owner_id"] = OwnerId, ["name"] = app.Name, ["version"] = app.Version, ["hwid"] = hwid,
             });
             if (error is not null) return error;
             var session = started.TryGetProperty("session", out var s) ? s.GetString() ?? "" : "";
-            (_, error) = await CallAsync("license", new() { ["session"] = session, ["license"] = key });
-            if (error is not null) return error;
+            var (answer, denied) = await CallAsync(app, "license", new() { ["session"] = session, ["license"] = key });
+            if (denied is not null) return denied;
             // Para no agotar el límite de sesiones simultáneas de la aplicación.
-            try { await CallAsync("logout", new() { ["session"] = session }); }
+            try { await CallAsync(app, "logout", new() { ["session"] = session }); }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException) { }
+            if (app == Win && !IncludesArgentFast(answer))
+                return new Result(false, false, "Tu suscripción no incluye ArgentFast.") { NotIncluded = true };
             return Valid;
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
@@ -126,7 +170,7 @@ public static class License
     }
 
     /// <summary>Una petición. Solo acepta la respuesta si la firma, el nonce y la hora son correctos.</summary>
-    static async Task<(JsonElement Answer, Result? Error)> CallAsync(string endpoint, Dictionary<string, string> body)
+    static async Task<(JsonElement Answer, Result? Error)> CallAsync(App app, string endpoint, Dictionary<string, string> body)
     {
         var nonce = Convert.ToHexString(RandomNumberGenerator.GetBytes(16)).ToLowerInvariant();
         body["nonce"] = nonce;
@@ -139,7 +183,7 @@ public static class License
             return (default, Refused(MessageOf(bytes) ?? $"El servidor respondió con el error {(int)response.StatusCode}."));
 
         var signature = response.Headers.TryGetValues("X-Signature", out var values) ? values.First() : "";
-        if (!IsSigned(bytes, signature)) return (default, Refused("La respuesta del servidor no es auténtica."));
+        if (!IsSigned(bytes, signature, app.PublicKey)) return (default, Refused("La respuesta del servidor no es auténtica."));
 
         using var doc = JsonDocument.Parse(bytes);
         var answer = doc.RootElement.Clone();
@@ -152,13 +196,17 @@ public static class License
         return (answer, null);
     }
 
-    static bool IsSigned(byte[] body, string signature)
+    static bool IncludesArgentFast(JsonElement answer) =>
+        answer.TryGetProperty("user", out var user) && user.TryGetProperty("subscription", out var plan)
+        && plan.GetString()?.Replace(" ", "").ToLowerInvariant() is "sub2" or "sub3";
+
+    static bool IsSigned(byte[] body, string signature, string publicKey)
     {
         try
         {
             var sig = Convert.FromBase64String(signature.Trim());
             var verifier = new Ed25519Signer();
-            verifier.Init(false, new Ed25519PublicKeyParameters(Convert.FromBase64String(PublicKey), 0));
+            verifier.Init(false, new Ed25519PublicKeyParameters(Convert.FromBase64String(publicKey), 0));
             verifier.BlockUpdate(body, 0, body.Length);
             return verifier.VerifySignature(sig);
         }

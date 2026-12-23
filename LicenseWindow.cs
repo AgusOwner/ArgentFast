@@ -54,6 +54,7 @@ public sealed class LicenseWindow : Window
         Loaded += async (_, _) =>
         {
             if (await RequireLatestAsync()) return;
+            if (await EnterWithArgentWinAsync()) return;
             _key.Focus();
             if (_key.Text.Length > 0) await ActivateAsync(Attempts);
         };
@@ -95,6 +96,31 @@ public sealed class LicenseWindow : Window
             _status.Text = "No se pudo actualizar. Revisa tu conexión y vuelve a intentarlo.";
             _activate.IsEnabled = true;
         }
+    }
+
+    /// <summary>Con la suscripción sub2 o sub3 no hace falta escribir nada.</summary>
+    async Task<bool> EnterWithArgentWinAsync()
+    {
+        var key = License.SharedKey();
+        if (key.Length == 0) return false;
+        var hint = _status.Text;
+        _activate.IsEnabled = _key.IsEnabled = false;
+        _status.Text = "Entrando con tu licencia de ArgentWin…";
+        var result = await License.CheckSharedAsync(key);
+        for (int i = 1; i < Attempts && result.Offline; i++)
+        {
+            await Task.Delay(TimeSpan.FromSeconds(3));
+            result = await License.CheckSharedAsync(key);
+        }
+        if (!IsVisible) return true;
+        if (result.Ok)
+        {
+            DialogResult = true;
+            return true;
+        }
+        _status.Text = result.Unknown ? hint : result.Message;
+        _activate.IsEnabled = _key.IsEnabled = true;
+        return false;
     }
 
     async Task ActivateAsync(int attempts = 1)
